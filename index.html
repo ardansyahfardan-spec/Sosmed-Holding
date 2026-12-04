@@ -5087,7 +5087,9 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
         function openArchivedTeleprompter(id) {
             const item=db.scriptDrafts.find(d=>String(d.id)===String(id));
             if(!item)return alert('Naskah tidak ditemukan.');
-            openTeleprompter(item.content || 'Naskah Kosong');
+            document.getElementById('script-title').value=item.title||'';
+            openTeleprompter(item.content || '');
+            document.getElementById('prompter-script-title').value=item.title||'';
         }
         function closeTeleprompter() {
             const t=document.getElementById('teleprompter-text');
