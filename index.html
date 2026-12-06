@@ -5235,42 +5235,63 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
             if (!sharedSyncReady) return alert('Database belum siap. Tunggu sinkronisasi selesai.');
             if (!confirm('Hapus hasil analisis video ini dari Supabase?')) return;
 
-            const previousRows = Array.isArray(db.videoAnalyses) ? db.videoAnalyses : [];
-            const target = previousRows.find(item => String(item.id) === String(id));
-            if (!target) {
-                renderVideoAnalysisList();
-                return alert('Arsip tidak ditemukan. Muat ulang daftar arsip.');
-            }
-
-            const nextRows = previousRows.filter(item => String(item.id) !== String(id));
-            const previousDb = JSON.parse(JSON.stringify(db));
-            db.videoAnalyses = nextRows;
-            const snapshotText = JSON.stringify(db);
-            const snapshot = JSON.parse(snapshotText);
-
-            // Hapus timer debounce lama dan simpan perubahan ini langsung ke cloud.
-            clearTimeout(sharedSaveTimer);
-            sharedSaveTimer = null;
-            lastScheduledDbSnapshot = snapshotText;
             const list = document.getElementById('video-analysis-list');
             const status = document.getElementById('video-analysis-status');
             if (list) list.querySelectorAll('button').forEach(button => { button.disabled = true; });
 
-            await queueSharedSave(snapshot, snapshotText);
+            try {
+                // Ambil versi terbaru dari cloud agar penghapusan tidak memakai snapshot lama.
+                const { data: latest, error: readError } = await supabaseClient
+                    .from('app_state')
+                    .select('data,updated_at')
+                    .eq('id', 'ghoustory')
+                    .maybeSingle();
+                if (readError) throw readError;
+                if (!latest?.data || !latest.updated_at) {
+                    throw new Error('Data arsip terbaru tidak ditemukan di Supabase.');
+                }
 
-            if (lastPersistedDbSnapshot !== snapshotText) {
-                // Jangan biarkan tampilan mengklaim terhapus jika Supabase menolak penyimpanan.
-                db = previousDb;
+                const latestDb = normalizeDbData(latest.data);
+                const currentRows = Array.isArray(latestDb.videoAnalyses) ? latestDb.videoAnalyses : [];
+                const targetExists = currentRows.some(item => String(item.id) === String(id));
+                if (!targetExists) {
+                    db = latestDb;
+                    lastAppStateUpdatedAt = latest.updated_at;
+                    lastPersistedDbSnapshot = JSON.stringify(db);
+                    lastScheduledDbSnapshot = lastPersistedDbSnapshot;
+                    renderVideoAnalysisList();
+                    return alert('Arsip sudah tidak ada atau telah dihapus dari perangkat lain. Daftar sudah diperbarui.');
+                }
+
+                const nextRows = currentRows.filter(item => String(item.id) !== String(id));
+                const { data: nextUpdatedAt, error: deleteError } = await supabaseClient.rpc('ghoustory_patch_app_state', {
+                    p_patch: { videoAnalyses: nextRows },
+                    p_remove_keys: [],
+                    p_expected_updated_at: latest.updated_at
+                });
+                if (deleteError) throw deleteError;
+                if (!nextUpdatedAt) {
+                    throw new Error('Data berubah bersamaan dari perangkat lain. Muat ulang halaman, lalu coba hapus sekali lagi.');
+                }
+
+                latestDb.videoAnalyses = nextRows;
+                db = latestDb;
+                lastAppStateUpdatedAt = nextUpdatedAt;
+                lastPersistedDbSnapshot = JSON.stringify(db);
+                lastScheduledDbSnapshot = lastPersistedDbSnapshot;
+                lastCloudSyncAt = new Date();
+                window.__ghoustorySyncError = null;
+                window.__ghoustorySyncConflict = false;
                 renderVideoAnalysisList();
-                if (status) status.textContent = 'Gagal menghapus arsip: ' + (window.__ghoustorySyncError || 'perubahan belum tersimpan ke Supabase.');
-                alert('Arsip belum terhapus. Perubahan gagal disimpan ke Supabase. ' + (window.__ghoustorySyncError || 'Coba muat ulang halaman lalu ulangi.'));
-                return;
+                if (status) status.textContent = 'Arsip berhasil dihapus dari Supabase.';
+                updateFooterStatus();
+            } catch (error) {
+                console.error('Gagal menghapus arsip transkrip dan shorts:', error);
+                if (status) status.textContent = 'Gagal menghapus arsip: ' + (error.message || 'Kesalahan sinkronisasi.');
+                alert('Arsip belum terhapus. ' + (error.message || 'Periksa koneksi lalu coba lagi.'));
+                if (list) list.querySelectorAll('button').forEach(button => { button.disabled = false; });
             }
-
-            renderVideoAnalysisList();
-            if (status) status.textContent = 'Arsip berhasil dihapus dari Supabase.';
         }
-
 
 
     </script>
