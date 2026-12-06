@@ -1984,7 +1984,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
     <!-- LOGIN SCREEN -->
     <div id="login-screen" class="fixed inset-0 bg-black z-[110] flex flex-col items-center justify-center p-4">
         <div class="glass-panel p-8 rounded-2xl max-w-md w-full text-center border border-red-900/50 shadow-[0_0_40px_rgba(185,28,28,0.2)]">
-            <img src="image_2.png" alt="Logo" class="h-20 mx-auto mb-4 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" onerror="onLoreImageError(this)">
+            <img src="image_2.png" alt="Logo" class="h-20 mx-auto mb-4 object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" onerror="this.style.display='none'">
             <h1 class="text-xl font-mystery font-bold tracking-widest text-white mb-1">Ghoustory Control Room</h1>
             <p class="text-xs text-gray-400 mb-6">Autorisasi Sutradara & Crew Operasional</p>
             
@@ -3149,7 +3149,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
 
         // ================= STATUS SELESAI & PEMBERSIHAN OTOMATIS =================
         const AUTO_PURGE_AFTER_DAYS = 7;
-        const AUTO_PURGE_COLLECTIONS = ['scriptDrafts', 'mitos', 'storyNotes', 'vo', 'notulen', 'metadata', 'jadwal', 'tayang', 'stok', 'production'];
+        const AUTO_PURGE_COLLECTIONS = ['scriptDrafts', 'mitos', 'vo', 'notulen', 'metadata', 'jadwal', 'tayang', 'stok', 'production'];
 
         function renderDoneControl(collection, item) {
             const checked = Boolean(item.completedAt);
@@ -3696,7 +3696,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('page-active'));
             target.classList.add('page-active');
             window.ghoustoryNavCurrentPage = pageId;
-            window.updateBottomNavigation?.(pageId==='lore'?'lore':pageId==='crewhub'?'home':pageId==='tim'?'home':pageId==='chat'?'chat':pageId==='anda'?'anda':'home');
+            window.updateBottomNavigation?.(pageId==='notecerita'?'notecerita':pageId==='crewhub'?'home':pageId==='tim'?'home':pageId==='chat'?'chat':pageId==='anda'?'anda':'home');
             if(pageId==='anda'&&activeProfile)applyGhoustoryProfile(activeProfile);
             if(activeUser)window.loadGhoustoryNotifications?.();
             if(pageId==='character')loadCharacterProfile();
