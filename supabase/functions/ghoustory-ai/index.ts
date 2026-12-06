@@ -689,6 +689,24 @@ Timestamp harus mengacu pada posisi audio dari awal, format HH:MM:SS atau MM:SS.
       let transcriptData:{transcript:string;language:string};
       try{transcriptData=await getYoutubeTranscript(videoId);}catch(error){return json({error:error instanceof Error?error.message:"Transkrip YouTube tidak dapat diambil."},422);}
       prompt="Kamu adalah editor transkrip dan produser konten kanal horor Indonesia Ghoustory. Analisis transkrip caption YouTube berikut. Judul video: "+videoTitle+". Bahasa caption YouTube: "+transcriptData.language+".\n\nTRANSKRIP BERTIMESTAMP:\n"+transcriptData.transcript+"\n\nTUGAS:\n1. Kenali bahasa percakapan (bisa Jawa Timur/Sidoarjo, Indonesia, atau campuran). Caption otomatis bisa salah dengar; perbaiki hanya jika konteksnya kuat.\n2. Susun transkrip asli yang dirapikan tanpa mengubah makna. Jangan mengarang.\n3. Terjemahkan seluruh transkrip ke bahasa Indonesia natural. Pertahankan istilah lokal, nama, slang, dan nuansa cerita.\n4. Buat ringkasan cerita 3–6 poin.\n5. Temukan TEPAT 5 kandidat Shorts terbaik, masing-masing maksimal 60 detik (ideal 20–55 detik), pilih hook, ketegangan, kejutan, pengakuan, reaksi, humor, atau twist. Jangan pernah mengembalikan lebih dari 5 bagian.\n6. Timestamp wajib mengacu pada timestamp caption. Jangan mengarang waktu; tandai confidence medium/low bila batas perlu diperkirakan.\n7. Berikan judul, hook, caption, alasan, dan kutipan singkat untuk setiap kandidat.\nKELUARAN HANYA JSON VALID:\n{\"title\":\"...\",\"detectedLanguage\":\"...\",\"fullTranscript\":\"...\",\"indonesianTranscript\":\"...\",\"summary\":[\"...\"],\"moments\":[{\"start\":\"00:00:00\",\"end\":\"00:00:35\",\"title\":\"...\",\"hook\":\"...\",\"caption\":\"...\",\"reason\":\"...\",\"quote\":\"...\",\"timestampConfidence\":\"high|medium|low\"}]}\nJangan mengklaim transkrip lengkap bila ada bagian terpotong. Tandai bagian yang meragukan.";
+    } else if (task === "story-sfx") {
+      const visual = String(body.visual || "").trim().slice(0, 500);
+      const title = String(body.title || "").trim().slice(0, 160);
+      if (!visual) return json({ error: "Deskripsi visual masih kosong." }, 400);
+      prompt = `Kamu adalah sound designer untuk produksi video cerita horor dan misteri kanal Ghoustory. Rekomendasikan efek suara yang benar-benar mendukung visual berikut.
+Judul cerita: ${title || "Tidak disebutkan"}
+Visual: ${visual}
+
+ATURAN:
+- Berikan 3 sampai 4 pilihan SFX yang berbeda dan relevan.
+- Utamakan suara yang realistis dan mudah dicari di pustaka audio umum.
+- Jangan membuat efek suara terlalu dramatis jika visualnya biasa.
+- Bedakan ambience, foley, dan impact bila memang relevan.
+- Nama SFX singkat dan mudah dipakai sebagai kata kunci pencarian.
+- Detail cukup satu kalimat pendek tentang karakter suara atau kapan dipakai.
+- Jangan menyarankan musik latar kecuali memang sangat relevan.
+Kembalikan HANYA JSON valid:
+{"suggestions":[{"name":"Nama SFX / kata kunci pencarian","detail":"Deskripsi singkat suara dan penggunaannya"}]}`;
     } else if (task === "metadata") {
       const url = String(body.url || "");
       let videoTitle = "";
@@ -714,8 +732,8 @@ Timestamp harus mengacu pada posisi audio dari awal, format HH:MM:SS atau MM:SS.
 
     const modelCandidates = task === "video-audio-chunk-transcription" ? ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"] : task === "video-audio-chunk-text-analysis" ? ["gemini-3.5-flash", "gemini-3.5-flash-lite"] : ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
     const retryableStatuses = [429, 500, 502, 503, 504];
-    const structuredJsonTask = task === "video-audio-analysis" || task === "youtube-video-analysis" || task === "video-audio-chunk-analysis" || task === "video-audio-chunk-transcription" || task === "video-audio-chunk-text-analysis" || task === "video-audio-chunk-translation";
-    const maxOutputTokens = task === "video-audio-chunk-transcription" ? 12000 : task === "video-audio-chunk-text-analysis" ? 6500 : task === "video-audio-chunk-translation" ? 9000 : structuredJsonTask ? 32000 : task === "video-transcript-synthesis" ? 7000 : task === "subtitle-srt" ? 7000 : task === "social-screenshot" ? 1800 : task === "shorts-moment-finder" ? 5000 : task === "script" ? 1800 : task === "minutes-audio" ? 3500 : 2500;
+    const structuredJsonTask = task === "story-sfx" || task === "video-audio-analysis" || task === "youtube-video-analysis" || task === "video-audio-chunk-analysis" || task === "video-audio-chunk-transcription" || task === "video-audio-chunk-text-analysis" || task === "video-audio-chunk-translation";
+    const maxOutputTokens = task === "story-sfx" ? 700 : task === "video-audio-chunk-transcription" ? 12000 : task === "video-audio-chunk-text-analysis" ? 6500 : task === "video-audio-chunk-translation" ? 9000 : structuredJsonTask ? 32000 : task === "video-transcript-synthesis" ? 7000 : task === "subtitle-srt" ? 7000 : task === "social-screenshot" ? 1800 : task === "shorts-moment-finder" ? 5000 : task === "script" ? 1800 : task === "minutes-audio" ? 3500 : 2500;
     const videoAnalysisSchema = {
       type: "OBJECT",
       properties: {
@@ -746,12 +764,28 @@ Timestamp harus mengacu pada posisi audio dari awal, format HH:MM:SS atau MM:SS.
       properties: { detectedLanguage: { type: "STRING" }, fullTranscript: { type: "STRING" } },
       required: ["detectedLanguage", "fullTranscript"]
     };
+    const storySfxSchema = {
+      type: "OBJECT",
+      properties: {
+        suggestions: {
+          type: "ARRAY",
+          minItems: 3,
+          maxItems: 4,
+          items: {
+            type: "OBJECT",
+            properties: { name: { type: "STRING" }, detail: { type: "STRING" } },
+            required: ["name", "detail"]
+          }
+        }
+      },
+      required: ["suggestions"]
+    };
     const translationSchema = {
       type: "OBJECT",
       properties: { indonesianTranscript: { type: "STRING" } },
       required: ["indonesianTranscript"]
     };
-    const activeResponseSchema = task === "video-audio-chunk-translation" ? translationSchema : task === "video-audio-chunk-transcription" ? transcriptionSchema : videoAnalysisSchema;
+    const activeResponseSchema = task === "story-sfx" ? storySfxSchema : task === "video-audio-chunk-translation" ? translationSchema : task === "video-audio-chunk-transcription" ? transcriptionSchema : videoAnalysisSchema;
     let response: Response | null = null;
     let activeModel = "";
 
