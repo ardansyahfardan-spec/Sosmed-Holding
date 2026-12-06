@@ -2590,12 +2590,14 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
     </section>
 
             <section id="page-notecerita" class="page-section max-w-3xl mx-auto">
-  <div class="mb-5"><h2 class="text-2xl font-bold text-[#e9dfcf]">Note Cerita</h2><p class="text-sm text-gray-400 mt-1">Catatan singkat kebutuhan footage B-roll setiap cerita.</p></div>
+  <div class="mb-5"><h2 class="text-2xl font-bold text-[#e9dfcf]">Note Cerita</h2><p class="text-sm text-gray-400 mt-1">Susun kebutuhan B-roll dan efek suara per nomor. Satu nomor untuk satu momen visual.</p></div>
   <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-5">
-    <input id="story-note-title" type="text" maxlength="120" placeholder="Judul cerita / episode" class="w-full bg-black/40 border border-gray-700 rounded-lg p-3 text-sm text-white placeholder:text-gray-500 mb-3">
-    <textarea id="story-note-content" rows="7" placeholder="Tulis poin-poin footage di sini. Satu baris untuk satu kebutuhan visual." class="w-full resize-y bg-black/40 border border-gray-700 rounded-lg p-3 text-sm text-white placeholder:text-gray-500"></textarea>
+    <input id="story-note-title" type="text" maxlength="120" placeholder="Judul cerita / episode" class="w-full bg-black/40 border border-gray-700 rounded-lg p-3 text-sm text-white placeholder:text-gray-500 mb-4">
+    <div class="flex items-center justify-between gap-2 mb-3"><div><h3 class="text-sm font-bold text-[#eee8dd]">Daftar kebutuhan footage</h3><p class="text-[10px] text-gray-500 mt-1">Isi visualnya, lalu tulis SFX atau minta rekomendasi AI.</p></div><span class="text-[10px] text-gray-500">Visual + SFX</span></div>
+    <div id="story-note-items" class="space-y-3"></div>
+    <button type="button" onclick="addStoryNoteItem()" class="w-full mt-3 rounded-lg border border-dashed border-gray-700 hover:border-gray-500 px-3 py-3 text-xs text-gray-300"><i class="fa-solid fa-plus mr-1"></i> Tambah nomor</button>
     <input id="story-note-edit-id" type="hidden" value="">
-    <div class="flex gap-2 mt-3"><button type="button" onclick="saveStoryNote()" class="flex-1 rounded-lg bg-red-800 hover:bg-red-700 px-4 py-3 text-sm font-semibold text-white"><i class="fa-solid fa-floppy-disk mr-1"></i> Simpan catatan</button><button type="button" onclick="clearStoryNoteForm()" class="rounded-lg border border-gray-700 px-4 py-3 text-sm text-gray-300">Batal</button></div>
+    <div class="flex gap-2 mt-4"><button type="button" onclick="saveStoryNote()" class="flex-1 rounded-lg bg-red-800 hover:bg-red-700 px-4 py-3 text-sm font-semibold text-white"><i class="fa-solid fa-floppy-disk mr-1"></i> Simpan catatan</button><button type="button" onclick="clearStoryNoteForm()" class="rounded-lg border border-gray-700 px-4 py-3 text-sm text-gray-300">Batal</button></div>
     <p id="story-note-status" class="text-[11px] text-gray-500 mt-2" aria-live="polite"></p>
   </div>
   <div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-[#eee8dd]">Catatan tersimpan</h3><span id="story-note-count" class="text-[10px] text-gray-500">0 catatan</span></div>
@@ -3789,47 +3791,84 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
         }
         function resetCharacterCreator(){const n=document.getElementById('character-name');if(n)n.value='Karakter Saya';setCharacterAppearance(characterDefaults);const status=document.getElementById('character-save-status');if(status)status.textContent='Tampilan direset. Tekan Simpan Karakter jika ingin menyimpan perubahan.';}
 
-        // NOTE CERITA: catatan ringkas kebutuhan footage B-roll.
+        // NOTE CERITA: satu nomor berisi satu visual dan SFX opsional.
+        let storyNoteDraftItems = [{ visual: '', sfx: '', suggestions: [] }];
+        function storyNoteEscape(value){return escapeHtml(String(value??''));}
+        function renderStoryNoteDraftItems(){
+            const host=document.getElementById('story-note-items');if(!host)return;
+            if(!Array.isArray(storyNoteDraftItems)||!storyNoteDraftItems.length)storyNoteDraftItems=[{visual:'',sfx:'',suggestions:[]}];
+            host.innerHTML=storyNoteDraftItems.map((item,index)=>{
+                const suggestions=(item.suggestions||[]).map((choice,choiceIndex)=>'<button type="button" onclick="applyStorySfx('+index+','+choiceIndex+')" class="w-full text-left rounded-lg border border-amber-900/50 bg-amber-950/20 px-3 py-2.5 hover:bg-amber-950/40"><b class="block text-xs text-amber-100">'+storyNoteEscape(choice.name)+'</b><span class="block text-[10px] text-gray-400 mt-1">'+storyNoteEscape(choice.detail||'')+'</span></button>').join('');
+                return '<article class="rounded-xl border border-white/10 bg-black/25 p-3" data-story-note-item="'+index+'"><div class="flex items-center justify-between gap-2 mb-2"><b class="text-xs text-[#e9dfcf]">Nomor '+(index+1)+'</b><button type="button" onclick="removeStoryNoteItem('+index+')" class="text-[10px] text-gray-500 hover:text-red-300" aria-label="Hapus nomor"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button></div><label class="block text-[10px] text-gray-400 mb-1">VISUAL / B-ROLL</label><textarea rows="2" oninput="updateStoryNoteItem('+index+',\'visual\',this.value)" placeholder="Contoh: Membuka pintu rumah tua" class="w-full resize-y rounded-lg border border-gray-700 bg-black/50 p-3 text-sm text-white placeholder:text-gray-600">'+storyNoteEscape(item.visual)+'</textarea><div class="mt-3"><div class="flex items-center justify-between gap-2 mb-1"><label class="text-[10px] text-gray-400">SFX (OPSIONAL)</label><span class="text-[10px] text-gray-600">Efek suara</span></div><input type="text" value="'+storyNoteEscape(item.sfx)+'" oninput="updateStoryNoteItem('+index+',\'sfx\',this.value)" placeholder="Contoh: Suara pintu berderit" class="w-full rounded-lg border border-gray-700 bg-black/50 p-3 text-sm text-white placeholder:text-gray-600"><button type="button" onclick="suggestStorySfx('+index+',this)" class="mt-2 inline-flex items-center gap-2 rounded-lg border border-amber-800/50 bg-amber-950/20 px-3 py-2 text-[11px] text-amber-200 hover:bg-amber-950/40"><i class="fa-solid fa-wand-magic-sparkles"></i>Bantu cari SFX dengan AI</button>'+(suggestions?'<div class="mt-2 space-y-2"><p class="text-[10px] text-amber-200">Rekomendasi AI · pilih salah satu untuk mengisi SFX</p>'+suggestions+'</div>':'')+'</div></article>';
+            }).join('');
+        }
+        function updateStoryNoteItem(index,field,value){if(!storyNoteDraftItems[index])return;storyNoteDraftItems[index][field]=value;}
+        function addStoryNoteItem(){storyNoteDraftItems.push({visual:'',sfx:'',suggestions:[]});renderStoryNoteDraftItems();const items=document.getElementById('story-note-items');items?.lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'});}
+        function removeStoryNoteItem(index){if(storyNoteDraftItems.length<=1){storyNoteDraftItems=[{visual:'',sfx:'',suggestions:[]}];}else storyNoteDraftItems.splice(index,1);renderStoryNoteDraftItems();}
+        async function suggestStorySfx(index,button){
+            const item=storyNoteDraftItems[index];if(!item)return;
+            const visual=String(item.visual||'').trim();const status=document.getElementById('story-note-status');
+            if(!visual){if(status)status.textContent='Isi deskripsi visual nomor '+(index+1)+' terlebih dahulu.';return;}
+            const old=button?.innerHTML;if(button){button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Mencari ide SFX...';}
+            if(status)status.textContent='AI sedang mencari efek suara yang cocok untuk nomor '+(index+1)+'...';
+            try{
+                const raw=await callGhoulAI('story-sfx',{visual,title:document.getElementById('story-note-title')?.value||''});
+                const parsed=JSON.parse(raw);const choices=Array.isArray(parsed.suggestions)?parsed.suggestions:[];
+                if(!choices.length)throw new Error('AI belum memberikan rekomendasi. Coba lagi.');
+                storyNoteDraftItems[index].suggestions=choices.slice(0,4).map(x=>({name:String(x.name||'').slice(0,120),detail:String(x.detail||'').slice(0,220)})).filter(x=>x.name);
+                renderStoryNoteDraftItems();if(status)status.textContent='Pilih SFX yang paling sesuai. Rekomendasi belum otomatis dimasukkan.';
+            }catch(error){if(status)status.textContent='Gagal mencari SFX: '+(error.message||'coba lagi.');if(button){button.disabled=false;button.innerHTML=old||'Bantu cari SFX dengan AI';}return;}
+        }
+        function applyStorySfx(index,choiceIndex){const item=storyNoteDraftItems[index],choice=item?.suggestions?.[choiceIndex];if(!item||!choice)return;item.sfx=choice.name;item.suggestions=[];renderStoryNoteDraftItems();const status=document.getElementById('story-note-status');if(status)status.textContent='SFX dipilih. Kamu masih bisa mengeditnya.';}
+        function getStoryNoteItems(note){
+            if(Array.isArray(note?.items)&&note.items.length)return note.items.map(x=>({visual:String(x.visual||''),sfx:String(x.sfx||'')}));
+            return String(note?.content||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const split=line.indexOf(' : ');return split>=0?{visual:line.slice(0,split).trim(),sfx:line.slice(split+3).trim()}:{visual:line,sfx:''};});
+        }
         function renderStoryNotes(){
             const list=document.getElementById('story-note-list');if(!list)return;
             const notes=Array.isArray(db.storyNotes)?db.storyNotes:[];
             const count=document.getElementById('story-note-count');if(count)count.textContent=notes.length+' catatan';
-            if(!notes.length){list.innerHTML='<div class="rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">Belum ada catatan cerita. Tulis judul dan poin footage di atas.</div>';return;}
+            if(!notes.length){list.innerHTML='<div class="rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-gray-500">Belum ada catatan cerita. Tambahkan kebutuhan visual dan SFX di atas.</div>';return;}
             list.innerHTML=notes.slice().sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).map(note=>{
-                const lines=String(note.content||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-                const preview=lines.slice(0,4).map((line,i)=>'<div class="text-xs text-gray-300 leading-relaxed">'+(i+1)+'. '+escapeHtml(line)+'</div>').join('');
-                const extra=lines.length>4?'<p class="text-[10px] text-gray-500 mt-1">+'+(lines.length-4)+' poin lainnya</p>':'';
-                return '<article class="rounded-xl border border-white/10 bg-white/[.025] p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0 flex-1"><h4 class="text-sm font-bold text-[#eee8dd] break-words">'+escapeHtml(note.title||'Tanpa judul')+'</h4><p class="text-[10px] text-gray-500 mt-1">'+lines.length+' poin</p></div><button type="button" onclick="editStoryNote(\''+String(note.id)+'\')" class="text-xs text-red-200 px-2 py-1">Edit</button></div><div class="mt-3 space-y-1">'+preview+extra+'</div><div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10"><button type="button" onclick="copyStoryNote(\''+String(note.id)+'\')" class="text-[11px] text-gray-300 border border-gray-700 rounded-lg px-3 py-2"><i class="fa-regular fa-copy mr-1"></i>Salin</button><button type="button" onclick="deleteStoryNote(\''+String(note.id)+'\')" class="text-[11px] text-red-300 border border-red-900/50 rounded-lg px-3 py-2"><i class="fa-regular fa-trash-can mr-1"></i>Hapus</button></div></article>';
+                const items=getStoryNoteItems(note);
+                const preview=items.slice(0,4).map((item,i)=>'<div class="rounded-lg bg-black/25 px-3 py-2"><div class="text-xs text-gray-200">'+(i+1)+'. '+storyNoteEscape(item.visual)+'</div>'+(item.sfx?'<div class="text-[10px] text-amber-200 mt-1"><i class="fa-solid fa-volume-high mr-1"></i>'+storyNoteEscape(item.sfx)+'</div>':'')+'</div>').join('');
+                const extra=items.length>4?'<p class="text-[10px] text-gray-500 mt-1">+'+(items.length-4)+' nomor lainnya</p>':'';
+                return '<article class="rounded-xl border border-white/10 bg-white/[.025] p-4"><div class="flex items-start justify-between gap-3"><div class="min-w-0 flex-1"><h4 class="text-sm font-bold text-[#eee8dd] break-words">'+storyNoteEscape(note.title||'Tanpa judul')+'</h4><p class="text-[10px] text-gray-500 mt-1">'+items.length+' nomor</p></div><button type="button" onclick="editStoryNote(\''+String(note.id)+'\')" class="text-xs text-red-200 px-2 py-1">Edit</button></div><div class="mt-3 space-y-2">'+preview+extra+'</div><div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-white/10"><button type="button" onclick="copyStoryNote(\''+String(note.id)+'\')" class="text-[11px] text-gray-300 border border-gray-700 rounded-lg px-3 py-2"><i class="fa-regular fa-copy mr-1"></i>Salin</button><button type="button" onclick="deleteStoryNote(\''+String(note.id)+'\')" class="text-[11px] text-red-300 border border-red-900/50 rounded-lg px-3 py-2"><i class="fa-regular fa-trash-can mr-1"></i>Hapus</button></div></article>';
             }).join('');
         }
         function clearStoryNoteForm(){
-            const title=document.getElementById('story-note-title'),content=document.getElementById('story-note-content'),id=document.getElementById('story-note-edit-id'),status=document.getElementById('story-note-status');
-            if(title)title.value='';if(content)content.value='';if(id)id.value='';if(status)status.textContent='';
+            const title=document.getElementById('story-note-title'),id=document.getElementById('story-note-edit-id'),status=document.getElementById('story-note-status');
+            if(title)title.value='';if(id)id.value='';if(status)status.textContent='';
+            storyNoteDraftItems=[{visual:'',sfx:'',suggestions:[]}];renderStoryNoteDraftItems();
         }
         function saveStoryNote(){
-            const title=document.getElementById('story-note-title'),content=document.getElementById('story-note-content'),id=document.getElementById('story-note-edit-id'),status=document.getElementById('story-note-status');
-            const cleanTitle=(title?.value||'').trim(),cleanContent=(content?.value||'').trim();
+            const title=document.getElementById('story-note-title'),id=document.getElementById('story-note-edit-id'),status=document.getElementById('story-note-status');
+            const cleanTitle=(title?.value||'').trim();
+            const items=storyNoteDraftItems.map(x=>({visual:String(x.visual||'').trim(),sfx:String(x.sfx||'').trim()})).filter(x=>x.visual);
             if(!cleanTitle){if(status)status.textContent='Isi judul cerita terlebih dahulu.';title?.focus();return;}
-            if(!cleanContent){if(status)status.textContent='Isi minimal satu poin catatan.';content?.focus();return;}
+            if(!items.length){if(status)status.textContent='Isi minimal satu kebutuhan visual.';document.querySelector('#story-note-items textarea')?.focus();return;}
+            const content=items.map(x=>x.visual+(x.sfx?' : '+x.sfx:'')).join('\n');
             if(!Array.isArray(db.storyNotes))db.storyNotes=[];
             const existing=db.storyNotes.find(item=>String(item.id)===String(id?.value||''));
-            if(existing){existing.title=cleanTitle;existing.content=cleanContent;existing.updatedAt=new Date().toISOString();}
-            else db.storyNotes.unshift({id:'sn-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:cleanTitle,content:cleanContent,updatedAt:new Date().toISOString()});
+            if(existing){existing.title=cleanTitle;existing.items=items;existing.content=content;existing.updatedAt=new Date().toISOString();}
+            else db.storyNotes.unshift({id:'sn-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:cleanTitle,items,content,updatedAt:new Date().toISOString()});
             saveData();renderStoryNotes();clearStoryNoteForm();
             if(status)status.textContent='Catatan tersimpan.';
         }
         function editStoryNote(noteId){
             const note=(db.storyNotes||[]).find(item=>String(item.id)===String(noteId));if(!note)return;
             document.getElementById('story-note-title').value=note.title||'';
-            document.getElementById('story-note-content').value=note.content||'';
+            storyNoteDraftItems=getStoryNoteItems(note).map(x=>({...x,suggestions:[]}));
+            if(!storyNoteDraftItems.length)storyNoteDraftItems=[{visual:'',sfx:'',suggestions:[]}];
             document.getElementById('story-note-edit-id').value=note.id;
             document.getElementById('story-note-status').textContent='Sedang mengedit catatan.';
+            renderStoryNoteDraftItems();
             document.getElementById('story-note-title').focus();
             document.getElementById('page-notecerita')?.scrollIntoView({behavior:'smooth',block:'start'});
         }
         async function copyStoryNote(noteId){
             const note=(db.storyNotes||[]).find(item=>String(item.id)===String(noteId));if(!note)return;
-            const value=note.title+'\n'+note.content;
+            const value=note.title+'\n'+getStoryNoteItems(note).map((x,i)=>(i+1)+'. '+x.visual+(x.sfx?' : '+x.sfx:'')).join('\n');
             try{await navigator.clipboard.writeText(value);}
             catch(error){const area=document.createElement('textarea');area.value=value;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();}
             const status=document.getElementById('story-note-status');if(status)status.textContent='Catatan disalin.';
