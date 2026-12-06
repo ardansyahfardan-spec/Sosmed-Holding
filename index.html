@@ -2250,7 +2250,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
                     <span class="gcr-home-copy"><b>Markas Crew</b></span>
                     <i class="fa-solid fa-chevron-right gcr-home-chevron"></i>
                   </button>
-                  <button type="button" onclick="showPage('workspace')" class="gcr-home-item"><span class="gcr-home-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span><span class="gcr-home-copy"><b>Workspace Crew</b></span><i class="fa-solid fa-chevron-right gcr-home-chevron"></i></button>
+                  <button type="button" onclick="showPage('notecerita')" class="gcr-home-item"><span class="gcr-home-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><span class="gcr-home-copy"><b>Note Cerita</b></span><i class="fa-solid fa-chevron-right gcr-home-chevron"></i></button>
                   
 
                 </div>
@@ -2690,25 +2690,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
     </section>
 
         
-<section id="page-workspace" class="page-section max-w-5xl mx-auto">
-  <button type="button" class="feature-back-button" onclick="showPage('home')" aria-label="Kembali"><i class="fa-solid fa-arrow-left"></i></button>
-  <div class="flex items-center justify-between gap-3"><div><h2 class="text-xl font-bold">Workspace Crew</h2><p class="text-xs text-gray-400 mt-1">Ide, tugas, dan aktivitas dalam satu ruang.</p></div><button id="workspace-refresh" type="button" class="workspace-button">Muat ulang</button></div>
-  <div class="workspace-tabs" role="tablist" aria-label="Workspace Crew">
-    <button type="button" class="workspace-tab is-active" data-workspace-tab="ideas" aria-pressed="true">Ide Crew</button>
-    <button type="button" class="workspace-tab" data-workspace-tab="tasks" aria-pressed="false">Tugas</button>
-    <button type="button" class="workspace-tab" data-workspace-tab="monitor" aria-pressed="false">Monitoring</button>
-  </div>
-  <div id="workspace-panel-ideas">
-    <div class="workspace-panel"><h3>Kirim ide baru</h3><form id="workspace-idea-form"><input id="workspace-idea-title" class="workspace-input" maxlength="120" minlength="3" placeholder="Judul ide" required><textarea id="workspace-idea-description" class="workspace-input" rows="3" maxlength="3000" placeholder="Ceritakan ide secara singkat"></textarea><select id="workspace-idea-category" class="workspace-input"><option>Umum</option><option>Konten</option><option>Produksi</option><option>Marketing</option><option>Fitur Control Room</option><option>Game</option></select><button id="workspace-idea-submit" class="workspace-button" type="submit">Kirim ide</button></form></div>
-    <div class="workspace-panel"><h3>Ide dari Crew</h3><div id="workspace-ideas-list"><p class="workspace-empty">Memuat ide…</p></div></div>
-  </div>
-  <div id="workspace-panel-tasks" class="hidden">
-    <div class="workspace-panel"><h3>Buat tugas</h3><form id="workspace-task-form"><input id="workspace-task-title" class="workspace-input" maxlength="140" minlength="3" placeholder="Nama tugas" required><textarea id="workspace-task-description" class="workspace-input" rows="3" maxlength="3000" placeholder="Detail tugas"></textarea><div class="grid grid-cols-2 gap-2"><input id="workspace-task-project" class="workspace-input" maxlength="80" placeholder="Nama proyek — default Umum"><select id="workspace-task-assignee" class="workspace-input"><option value="">Belum ditugaskan</option></select></div><div class="grid grid-cols-2 gap-2"><select id="workspace-task-priority" class="workspace-input"><option value="normal">Prioritas normal</option><option value="low">Prioritas rendah</option><option value="high">Prioritas tinggi</option><option value="urgent">Mendesak</option></select><input id="workspace-task-due" type="datetime-local" class="workspace-input" aria-label="Tenggat tugas"></div><button id="workspace-task-submit" class="workspace-button" type="submit">Tambah tugas</button></form></div>
-    <div class="workspace-panel"><h3>Daftar tugas</h3><div id="workspace-tasks-list"><p class="workspace-empty">Memuat tugas…</p></div></div>
-  </div>
-  <div id="workspace-panel-monitor" class="hidden"><div class="workspace-panel"><h3>Ringkasan penggunaan Workspace</h3><div id="workspace-monitor-grid" class="grid grid-cols-2 gap-2"></div><p id="workspace-monitor-note" class="text-xs text-gray-500 mt-3"></p></div><div class="workspace-panel"><h3>Aktivitas terbaru</h3><div id="workspace-activity-list"></div></div></div>
-  <p id="workspace-status" class="text-xs mt-3 text-gray-400" role="status" aria-live="polite">Workspace siap dibuka.</p>
-</section>
+
 </main>
         <div id="bottom-navigation" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-[80] w-[min(94vw,430px)] rounded-full border border-white/15 bg-[#111827]/65 backdrop-blur-2xl shadow-[0_10px_35px_rgba(0,0,0,.45)] px-3 pt-2 pb-[max(.5rem,env(safe-area-inset-bottom))]">
           <div class="grid grid-cols-4 gap-1">
@@ -6603,7 +6585,7 @@ function toggleChatSearch(kind, forceOpen){
         }
 </style>
 
-<script src="./workspace-hub.js" defer></script>
+
 
 </body>
 </html>
