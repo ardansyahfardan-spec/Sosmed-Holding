@@ -2057,6 +2057,41 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
 }
 </style>
 
+
+<style id="gcr-feature-icon-size">
+/* Improve feature icon legibility on touch screens without enlarging the cards. */
+#page-home .gcr-home-icon {
+  width: 44px !important;
+  height: 44px !important;
+  flex-basis: 44px !important;
+  font-size: 1.4rem !important;
+}
+#main-app .page-section:not(#page-chat) .big-tab-btn > i {
+  font-size: 1.35rem !important;
+}
+#bottom-navigation .bottom-nav-item > span:first-child > i:first-child {
+  font-size: 22px !important;
+}
+#bottom-navigation #nav-profile-avatar {
+  width: 27px !important;
+  height: 27px !important;
+}
+@media (max-width: 767px) {
+  #page-home .gcr-home-icon {
+    width: 42px !important;
+    height: 42px !important;
+    flex-basis: 42px !important;
+    font-size: 1.35rem !important;
+  }
+  #main-app .page-section:not(#page-chat) .big-tab-btn > i {
+    font-size: 1.3rem !important;
+  }
+  #bottom-navigation .bottom-nav-item > span:first-child > i:first-child {
+    font-size: 23px !important;
+  }
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-ghoulRed selection:text-white relative">
 
