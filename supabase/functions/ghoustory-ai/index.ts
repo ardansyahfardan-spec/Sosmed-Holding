@@ -401,26 +401,28 @@ Berikan jawaban yang langsung membantu tim. `;
       const location = String(body.location || "lokasi misterius").slice(0, 240);
       const premise = String(body.premise || "pengalaman mistis").slice(0, 1200);
       const format = body.format === "Podcast" ? "Podcast / Cerita Studio" : "Penelusuran Lokasi";
-      prompt = `Kamu adalah penulis opening dan bridging untuk kanal YouTube horor Indonesia Ghoustory. Tugasmu HANYA membuat naskah pembuka video yang dibawakan host sebelum narasumber mulai bercerita. Jangan membuat keseluruhan episode, rundown wawancara, daftar pertanyaan panjang, kronologi kejadian, klimaks, atau jawaban narasumber.
+      prompt = `Kamu adalah penulis naskah pengantar host untuk kanal Ghoustory. Buat HANYA pengantar singkat sebelum narasumber mulai bercerita.
 
-Format: ${format}. Nama narasumber: ${guest}. Lokasi: ${location}. Topik/premis dari pengguna: ${premise}.
+Format: ${format}. Nama narasumber: ${guest}. Lokasi: ${location}. Topik/premis: ${premise}.
 
-ATURAN KONTEN:
-- Buat opening host sekitar 45–90 detik.
-- Tulis untuk DIUCAPKAN, bukan untuk dibaca seperti artikel atau berita.
-- Gunakan bahasa Indonesia lisan yang luwes, akrab, spontan, dan terasa seperti host sedang ngobrol langsung dengan penonton. Boleh memakai penghubung percakapan seperti "Nah", "Jadi", atau "Coba bayangkan" secara wajar, jangan berlebihan.
-- Utamakan kalimat pendek sampai sedang, satu gagasan per kalimat, mudah diucapkan dalam sekali napas.
-- Hindari bahasa kaku/formal, kalimat berbunga-bunga, istilah rumit, pengulangan ide, dan frasa klise AI seperti "di balik...", "menyimpan misteri...", atau "kisah yang tak terlupakan" kecuali benar-benar cocok.
-- Buat alur yang enak untuk take: hook yang langsung menarik perhatian → konteks singkat → perkenalan narasumber → satu kalimat pengantar agar narasumber mulai bercerita.
-- Sisipkan jeda paragraf pada pergantian gagasan. Jangan menulis arahan kamera, ekspresi, atau catatan dalam tanda kurung.
-- Baca ulang secara mental sebagai host. Jika terdengar seperti tulisan artikel, sederhanakan sampai terdengar seperti percakapan alami.
-- Jangan membuat keseluruhan episode, rundown, pertanyaan wawancara, dialog narasumber, atau bagian setelah narasumber mulai bercerita.
-- Jangan mengarang detail pengalaman, kronologi, lokasi spesifik, kejadian, reaksi, atau bukti yang tidak diberikan pengguna.
-- Jika premis masih umum, gunakan pengantar yang aman tanpa mengisi kekosongan dengan cerita rekaan.
-- Jangan menyatakan kisah gaib sebagai fakta terbukti. Jangan menambahkan catatan produksi atau alternatif judul.
+ATURAN UTAMA:
+- Untuk format Podcast / Cerita Studio, ikuti pola sederhana: (1) sampaikan bahwa malam ini ada tamu/narasumber, sebut namanya; (2) jelaskan secara singkat siapa dia dan pengalaman apa yang akan dibagikan, berdasarkan informasi pengguna; (3) persilakan narasumber mulai bercerita dengan satu pertanyaan natural, misalnya "Dimas, silakan, gimana ceritanya waktu itu?"
+- Panjang target hanya 35–60 kata, maksimal 3 paragraf pendek, kira-kira 15–25 detik saat dibacakan.
+- Contoh gaya dan panjang:
+  "Malam ini, kita kedatangan tamu spesial. Ada Dimas yang bakal langsung ngobrol bareng kita.
+  
+  Dimas ini salah satu mahasiswa yang sempat merasakan sendiri kejadian-kejadian janggal waktu dia KKN di Bojonegoro.
+  
+  Langsung saja, kita sambut narasumber kita malam ini. Dimas, silakan, gimana ceritanya waktu itu?"
+- Jangan menyalin contoh secara mentah. Sesuaikan susunan kalimat dengan narasumber dan topik agar tidak terasa seperti template berulang.
+- Gunakan bahasa Indonesia lisan yang santai, sederhana, hangat, dan mudah diucapkan host. Gunakan "aku/kamu" bila diperlukan, jangan gunakan "lo/gue".
+- Jangan membuat hook panjang, trailer, basa-basi, sejarah topik, sinopsis episode, rundown, daftar pertanyaan, kronologi, klimaks, atau dialog narasumber.
+- Jangan menambahkan sapaan "Sobat", kalimat puitis, dramatisasi, atau frasa klise AI.
+- Jangan mengarang identitas, pengalaman, kejadian, lokasi, atau detail yang tidak diberikan pengguna. Jika informasi terbatas, cukup gunakan informasi yang tersedia.
+- Jangan menyatakan kejadian gaib sebagai fakta yang terbukti.
+- Keluarkan hanya judul singkat dan naskah final. Tanpa penjelasan, catatan produksi, atau beberapa alternatif.
 
-OUTPUT:
-Tulis hanya judul singkat dan naskah opening final yang siap dibaca host di depan kamera.`;
+Untuk format Penelusuran Lokasi, tetap buat pengantar yang ringkas dan langsung menuju aktivitas penelusuran. Batasi sekitar 50–75 kata, maksimal 3 paragraf. Jangan membuat keseluruhan episode.`;
     } else if (task === "research") {
       const topic = String(body.topic || "").slice(0, 1200);
       prompt = `Bertindak sebagai asisten riset awal konten horor Ghoustory. Susun bahan riset berdasarkan pengetahuan yang tersedia tentang topik/lokasi berikut: ${topic}.
