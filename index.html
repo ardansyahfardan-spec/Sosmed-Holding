@@ -68,6 +68,22 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes scrollUp { from { transform: translateY(100vh); } to { transform: translateY(-100%); } }
         .teleprompter-run { animation-name: scrollUp; animation-timing-function: linear; animation-iteration-count: infinite; }
+        #teleprompter-overlay.promo-static #teleprompter-text {
+            position:relative!important; inset:auto!important; transform:none!important;
+            width:100%; max-width:900px; margin:0 auto; padding:clamp(22px,5vw,56px);
+            text-align:left; font-size:clamp(22px,4vw,38px); line-height:1.65;
+            font-weight:600; white-space:pre-wrap; overflow-wrap:anywhere;
+        }
+        #teleprompter-overlay.promo-static .prompter-reading-area {
+            display:block!important; overflow-y:auto!important; overflow-x:hidden!important;
+            -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+        }
+        #teleprompter-overlay.promo-auto .prompter-reading-area { display:flex; overflow:hidden; }
+        @media(max-width:640px){
+            #teleprompter-overlay .promo-mode-btn{padding:.4rem .55rem;font-size:10px}
+            #teleprompter-overlay #prompter-editor-panel{max-height:42dvh;overflow-y:auto}
+            #teleprompter-overlay.promo-static #teleprompter-text{font-size:22px;padding:22px 18px}
+        }
         .is-done { opacity: 0.4; filter: grayscale(100%); }
 
         /* Responsive layout: cegah komponen melebar keluar viewport HP. */
@@ -2862,12 +2878,17 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
                 <h2 class="text-ghoulRed font-mystery font-bold">PROMPTER</h2>
                 <button type="button" onclick="togglePrompterEditor()" id="btn-promo-edit" class="bg-blue-900 text-blue-100 px-3 py-1 rounded text-xs"><i class="fa-solid fa-pen-to-square"></i> Tulis/Edit</button>
             </div>
-            <div class="flex items-center gap-2">
-                <button onclick="setPromoSpeed(32, this)" class="promo-spd text-xs bg-yellow-700 text-white px-2 py-1 rounded" title="Pelan">🐢</button>
-                <button onclick="setPromoSpeed(48, this)" class="promo-spd text-xs bg-gray-800 text-white px-2 py-1 rounded" title="Normal">🚶</button>
-                <button onclick="setPromoSpeed(68, this)" class="promo-spd text-xs bg-gray-800 text-white px-2 py-1 rounded" title="Cepat">🏃</button>
-                <div class="w-px h-4 bg-gray-700 mx-1"></div>
-                <button onclick="togglePromoPlay()" id="btn-promo-play" class="bg-green-700 text-white px-3 py-1 rounded text-xs"><i class="fa-solid fa-play"></i></button>
+            <div class="flex items-center gap-2 flex-wrap justify-end">
+                <div class="flex items-center gap-1 rounded-lg border border-gray-700 bg-black/50 p-1">
+                    <button type="button" onclick="setPromoMode('auto')" id="btn-promo-mode-auto" class="promo-mode-btn rounded-md bg-yellow-700 px-2 py-1 text-[10px] font-bold text-white">Berjalan</button>
+                    <button type="button" onclick="setPromoMode('static')" id="btn-promo-mode-static" class="promo-mode-btn rounded-md bg-gray-800 px-2 py-1 text-[10px] font-bold text-gray-300">Diam</button>
+                </div>
+                <div id="promo-auto-controls" class="flex items-center gap-1">
+                    <button onclick="setPromoSpeed(32, this)" class="promo-spd text-xs bg-yellow-700 text-white px-2 py-1 rounded" title="Pelan">🐢</button>
+                    <button onclick="setPromoSpeed(48, this)" class="promo-spd text-xs bg-gray-800 text-white px-2 py-1 rounded" title="Normal">🚶</button>
+                    <button onclick="setPromoSpeed(68, this)" class="promo-spd text-xs bg-gray-800 text-white px-2 py-1 rounded" title="Cepat">🏃</button>
+                    <button onclick="togglePromoPlay()" id="btn-promo-play" class="bg-green-700 text-white px-3 py-1 rounded text-xs"><i class="fa-solid fa-play"></i></button>
+                </div>
                 <button onclick="closeTeleprompter()" class="bg-red-800 text-white px-3 py-1 rounded text-xs"><i class="fa-solid fa-xmark"></i></button>
             </div>
         </div>
@@ -2881,8 +2902,8 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
             </div>
             <p class="text-[10px] text-gray-500">Terapkan akan memperbarui teks berjalan. Simpan ke Arsip menyimpan naskah melalui arsip Grimoire yang sudah ada.</p>
         </div>
-        <div class="flex-grow min-h-0 relative overflow-hidden flex justify-center">
-            <div class="absolute top-1/3 w-full border-t-2 border-red-900/50 z-40 pointer-events-none"></div>
+        <div class="prompter-reading-area flex-grow min-h-0 relative overflow-hidden flex justify-center">
+            <div class="absolute top-1/3 w-full border-t-2 border-red-900/50 z-40 pointer-events-none" id="promo-guide-line"></div>
             <div id="teleprompter-text" class="text-white text-3xl sm:text-5xl md:text-6xl leading-tight font-bold p-8 text-center max-w-4xl absolute inset-x-0 mx-auto" style="animation-duration: 15s;"></div>
         </div>
     </div>
@@ -4976,10 +4997,28 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
         // TELEPROMPTER: kecepatan dihitung berdasarkan panjang naskah, bukan durasi tetap.
         let isPromoPlaying = false;
         let promoPixelsPerSecond = 32;
+        let promoMode = 'auto';
+        function setPromoMode(mode) {
+            promoMode = mode === 'static' ? 'static' : 'auto';
+            const overlay=document.getElementById('teleprompter-overlay');
+            const t=document.getElementById('teleprompter-text');
+            const auto=promoMode==='auto';
+            overlay.classList.toggle('promo-auto',auto);
+            overlay.classList.toggle('promo-static',!auto);
+            document.getElementById('promo-auto-controls').classList.toggle('hidden',!auto);
+            document.getElementById('promo-guide-line').classList.toggle('hidden',!auto);
+            document.getElementById('btn-promo-mode-auto').className='promo-mode-btn rounded-md px-2 py-1 text-[10px] font-bold '+(auto?'bg-yellow-700 text-white':'bg-gray-800 text-gray-300');
+            document.getElementById('btn-promo-mode-static').className='promo-mode-btn rounded-md px-2 py-1 text-[10px] font-bold '+(!auto?'bg-yellow-700 text-white':'bg-gray-800 text-gray-300');
+            isPromoPlaying=false;
+            t.style.animation='none';t.style.animationPlayState='paused';t.classList.remove('teleprompter-run');
+            t.style.transform=auto?'translateY(100vh)':'none';
+            document.getElementById('btn-promo-play').innerHTML='<i class="fa-solid fa-play"></i>';
+        }
         function openTeleprompter(content) {
             const overlay=document.getElementById('teleprompter-overlay'),t=document.getElementById('teleprompter-text');
             const source=content ?? document.getElementById('script-editor')?.value ?? '';
             overlay.classList.remove('hidden'); overlay.classList.add('flex');
+            setPromoMode('auto');
             isPromoPlaying=false; t.classList.remove('teleprompter-run'); t.style.animation='none'; t.style.animationPlayState='paused';
             t.innerText=source;
             document.getElementById('prompter-script-editor').value=source;
@@ -5007,7 +5046,7 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
             document.getElementById('script-title').value=document.getElementById('prompter-script-title').value;
             isPromoPlaying=false;
             t.style.animation='none';t.style.animationPlayState='paused';t.classList.remove('teleprompter-run');
-            t.style.transform='translateY(100vh)';
+            t.style.transform=promoMode==='auto'?'translateY(100vh)':'none';
             document.getElementById('btn-promo-play').innerHTML='<i class="fa-solid fa-play"></i>';
             togglePrompterEditor(false);
         }
