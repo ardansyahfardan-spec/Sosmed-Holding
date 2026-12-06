@@ -1961,6 +1961,102 @@ body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!impo
 @media(max-width:380px){.crew-schedule-actions{gap:2px!important}.crew-schedule-actions>button{height:29px!important;min-height:29px!important;max-height:29px!important}.crew-schedule-actions>button i{font-size:10px!important}}
 </style>
 <style id="crew-schedule-form-grid-fix">#tab-tim-jadwal #crew-schedule-form>.crew-schedule-fields{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:8px!important;width:100%!important;min-width:0!important}\n#tab-tim-jadwal #crew-schedule-form>.crew-schedule-fields>label{min-width:0!important;display:block!important}\n#tab-tim-jadwal #crew-schedule-form>.crew-schedule-fields input,#tab-tim-jadwal #crew-schedule-form>.crew-schedule-fields select{box-sizing:border-box!important;width:100%!important;min-width:0!important;padding:6px 4px!important;font-size:10px!important}\n#tab-tim-jadwal #crew-schedule-form>.grid:has(button[onclick="saveCrewSchedule()"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}\n#tab-tim-jadwal #crew-schedule-form>.grid:has(button[onclick="saveCrewSchedule()"]) button{width:100%!important;min-width:0!important;padding:8px 4px!important;font-size:10px!important}\n</style>
+
+<style id="gcr-compact-controls">
+/* Compact controls: reduce vertical scrolling without hiding or changing actions. */
+#main-app .page-section:not(#page-chat) > .grid:has(.big-tab-btn) {
+  gap: .55rem !important;
+  margin-bottom: .85rem !important;
+}
+#main-app .page-section:not(#page-chat) .big-tab-btn {
+  min-height: 56px !important;
+  padding: 9px 10px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  border-radius: 13px !important;
+}
+#main-app .page-section:not(#page-chat) .big-tab-btn > i {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+}
+#main-app .page-section:not(#page-chat) .big-tab-btn > div {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+#main-app .page-section:not(#page-chat) .big-tab-btn br { display: none !important; }
+
+/* Keep the four Markas Crew tabs legible in a compact row. */
+#page-tim > .grid:has(.big-tab-btn) .big-tab-btn {
+  min-height: 62px !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  padding: 7px 4px !important;
+  text-align: center !important;
+}
+#page-tim > .grid:has(.big-tab-btn) .big-tab-btn > div {
+  font-size: 9px !important;
+  text-align: center !important;
+}
+
+/* Adjacent action buttons share a compact toolbar instead of growing vertically. */
+#main-app .page-section:not(#page-chat) .flex:has(> button + button) {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: .45rem !important;
+}
+#main-app .page-section:not(#page-chat) .flex:has(> button + button) > button {
+  min-height: 34px !important;
+  padding: 7px 10px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+}
+#main-app .page-section:not(#page-chat) .grid:has(> button + button) {
+  gap: .5rem !important;
+}
+#main-app .page-section:not(#page-chat) .grid:has(> button + button) > button {
+  min-height: 36px !important;
+  padding: 8px 10px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+
+@media (max-width: 767px) {
+  /* Six home shortcuts become three tidy rows instead of six long rows. */
+  #page-home .gcr-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #page-home .gcr-home-item {
+    min-height: 62px !important;
+    padding: 9px !important;
+    gap: 8px !important;
+    border-radius: 13px !important;
+  }
+  #page-home .gcr-home-icon {
+    width: 32px !important;
+    height: 32px !important;
+    flex-basis: 32px !important;
+    border-radius: 10px !important;
+    font-size: .9rem !important;
+  }
+  #page-home .gcr-home-copy b {
+    font-size: .76rem !important;
+    line-height: 1.2 !important;
+  }
+  #page-home .gcr-home-copy small { font-size: .64rem !important; }
+  #page-home .gcr-home-chevron { font-size: .58rem !important; }
+}
+@media (max-width: 360px) {
+  #page-home .gcr-home-item { gap: 6px !important; padding: 8px !important; }
+  #page-home .gcr-home-icon { width: 28px !important; height: 28px !important; flex-basis: 28px !important; }
+  #page-home .gcr-home-copy b { font-size: .7rem !important; }
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col font-sans selection:bg-ghoulRed selection:text-white relative">
 
