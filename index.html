@@ -34,6 +34,1923 @@
             }
         }
     </script>
+    <style>
+        body { background-color: #050505; color: #e5e5e5; overflow-x: hidden; }
+        .glass-panel { background: rgba(18, 18, 18, 0.85); backdrop-filter: blur(10px); border: 1px solid #333; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #121212; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        
+        .page-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .bottom-nav-item.active { color:#f87171; background:rgba(127,29,29,.18); }
+        #bottom-navigation .bottom-nav-item.active { color:#fff; background:linear-gradient(135deg,rgba(185,28,28,.72),rgba(30,64,175,.58)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); }
+        #bottom-navigation { transform:translateX(-50%); }
+        .feature-back-button { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:9999px; border:1px solid rgba(255,255,255,.14); background:rgba(20,24,35,.72); color:#fff; margin:0 0 12px; backdrop-filter:blur(12px); }
+        body { padding-bottom: 6.5rem; }
+        @media(min-width:768px){ body { padding-bottom: 7rem; } }
+
+        .page-active { display: block; }
+        .tab-content { display: none; animation: fadeIn 0.2s ease-in-out; }
+        .tab-content.active { display: block; }
+        
+        .big-tab-btn { background: #111; border: 1px solid #333; transition: all 0.2s; cursor: pointer; }
+        .big-tab-btn:hover { border-color: #555; background: #1a1a1a; }
+        .big-tab-btn.active { background: #1a1a1a; border-color: #B91C1C; box-shadow: 0 0 15px rgba(185,28,28,0.3); }
+        .big-tab-btn.active i { color: #B91C1C; }
+        .big-tab-btn.active.color-yellow { border-color: #EAB308; box-shadow: 0 0 15px rgba(234,179,8,0.3); }
+        .big-tab-btn.active.color-yellow i { color: #EAB308; }
+        .big-tab-btn.active.color-blue { border-color: #3B82F6; box-shadow: 0 0 15px rgba(59,130,246,0.3); }
+        .big-tab-btn.active.color-blue i { color: #3B82F6; }
+        .big-tab-btn.active.color-purple { border-color: #A855F7; box-shadow: 0 0 15px rgba(168,85,247,0.3); }
+        .big-tab-btn.active.color-purple i { color: #A855F7; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scrollUp { from { transform: translateY(100vh); } to { transform: translateY(-100%); } }
+        .teleprompter-run { animation-name: scrollUp; animation-timing-function: linear; animation-iteration-count: infinite; }
+        .is-done { opacity: 0.4; filter: grayscale(100%); }
+
+        /* Responsive layout: cegah komponen melebar keluar viewport HP. */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { width: 100%; max-width: 100%; }
+        img, canvas, video, iframe { max-width: 100%; }
+        input, textarea, select, button { max-width: 100%; }
+        .page-section, .tab-content, .glass-panel, main, nav, footer { min-width: 0; }
+        table { max-width: 100%; }
+        /* Responsive hardening: biarkan semua konten mengikuti lebar layar. */
+        *, *::before, *::after { min-width: 0; }
+        body { overflow-x: clip; }
+        main, .page-section, .tab-content, .glass-panel { width: 100%; max-width: 100%; }
+        .page-section, .tab-content { overflow-wrap: anywhere; }
+        .page-section img, .page-section canvas, .page-section iframe { max-width: 100%; }
+        .page-section input, .page-section select, .page-section textarea { width: 100%; min-width: 0; }
+        .page-section button { white-space: normal; overflow-wrap: anywhere; }
+        .page-section .flex { min-width: 0; }
+        .page-section .flex > * { min-width: 0; }
+        .page-section table { display: block; width: 100%; overflow-x: auto; }
+        #jadwal-calendar-grid, #tayang-calendar-grid,
+        #jadwal-weekdays, #tayang-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+         .calendar-weekdays > div { min-width: 0; white-space: nowrap; text-align: center; overflow: hidden; }
+        #crew-calendar-grid > div,#jadwal-calendar-grid > div,#tayang-calendar-grid > div { min-width:0; overflow:hidden; }
+        .ghoul-calendar-event { display:block; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        @media(max-width:640px){#crew-calendar-grid,#jadwal-calendar-grid,#tayang-calendar-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;width:100%!important}#crew-calendar-grid>div,#crew-calendar-grid>button,#jadwal-calendar-grid>div,#tayang-calendar-grid>div{box-sizing:border-box!important;min-width:0!important;min-height:48px!important;padding:4px 2px!important;border-radius:7px!important;font-size:10px!important}#crew-calendar-grid .ghoul-calendar-event,#jadwal-calendar-grid .ghoul-calendar-event,#tayang-calendar-grid .ghoul-calendar-event{font-size:0!important;height:6px!important;width:6px!important;border-radius:50%!important;padding:0!important;margin:4px auto 0!important;background:#ef4444!important}#crew-calendar-grid>div>span,#crew-calendar-grid>button>span,#jadwal-calendar-grid>div>span,#tayang-calendar-grid>div>span{font-size:10px!important}#crew-weekdays{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}#crew-weekdays>div{min-width:0!important;font-size:10px!important;text-align:center!important}}
+        #welcome-screen { background: radial-gradient(ellipse at center, rgba(127,29,29,.22), transparent 58%), #050505; }
+        #welcome-screen .welcome-logo { width: min(58vw, 230px); max-height: 28vh; object-fit: contain; }
+
+        @media (max-width: 640px) {
+            input, select, textarea { font-size:16px !important; }
+            nav { padding: 0.65rem !important; }
+            nav > .container { flex-wrap: wrap; }
+            nav > .container > div:first-child { gap: 0.45rem; }
+            nav > .container > div:first-child img { height: 2.25rem; max-width: 2.8rem; }
+            nav > .container > div:first-child h1 { font-size: 0.76rem !important; letter-spacing: 0.01em !important; white-space: nowrap; }
+            nav > .container > div:last-child { gap: 0.35rem; }
+            nav > .container > div:last-child > div:first-child { padding: 0.25rem 0.4rem; }
+            nav > .container > div:last-child img { width: 1.35rem; height: 1.35rem; }
+            main { padding-left: 0.55rem !important; padding-right: 0.55rem !important; }
+            .page-section { padding-left: 0 !important; padding-right: 0 !important; }
+            .page-section > .glass-panel { padding: 0.75rem !important; }
+            .page-section .grid { grid-template-columns: minmax(0, 1fr) !important; }
+            #page-home > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            #page-tim > .grid:first-of-type { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            #jadwal-calendar-grid, #tayang-calendar-grid, #crew-calendar-grid, #jadwal-weekdays, #tayang-weekdays { display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+            .page-section .grid > *, .page-section .flex > * { max-width: 100%; }
+            .page-section .flex { flex-wrap: wrap; }
+            .page-section .flex > input, .page-section .flex > select { flex: 1 1 100%; }
+            .page-section .big-tab-btn { padding: 0.65rem 0.35rem !important; }
+            .page-section .big-tab-btn div { overflow-wrap: anywhere; }
+            .page-section h2 { font-size: 1.15rem !important; line-height: 1.4; }
+            .page-section h3 { overflow-wrap: anywhere; }
+            .page-section .overflow-x-auto { max-width: 100%; }
+            .page-section input[type="date"], .page-section input[type="time"] { font-size: 0.82rem; }
+            #footer-status { gap: 0.45rem 0.8rem; flex-wrap: wrap; }
+            #modal-notulen { padding: 0.5rem !important; }
+            #modal-notulen > div {
+                width: 100% !important;
+                max-width: none !important;
+                max-height: 94dvh;
+                overflow-y: auto;
+                padding: 0.9rem !important;
+            }
+            #modal-notulen-text {
+                min-height: 62dvh !important;
+                height: 62dvh !important;
+                font-size: 0.9rem !important;
+                line-height: 1.55 !important;
+                resize: vertical;
+            }
+            #modal-notulen > div > .flex:last-child { flex-wrap: wrap; }
+            #modal-notulen > div > .flex:last-child button { flex: 1 1 auto; }
+        }
+        @media (max-width: 380px) {
+            .page-section .big-tab-btn { font-size: 0.68rem; }
+        }
+
+        @media (max-width: 640px) {
+            nav { padding: 0.65rem !important; }
+            nav .container { gap: 0.5rem; }
+            nav h1 { font-size: 0.88rem !important; letter-spacing: 0.04em !important; }
+            main { padding-left: 0.65rem !important; padding-right: 0.65rem !important; }
+            .page-section > .glass-panel { padding: 0.85rem !important; }
+            .page-section .big-tab-btn { padding: 0.7rem 0.45rem !important; }
+            .page-section .flex.gap-2, .page-section .flex.gap-3 { flex-wrap: wrap; }
+            .page-section input, .page-section select, .page-section textarea { min-width: 0; }
+            .page-section textarea { max-width: 100%; }
+            #footer-status { gap: 0.45rem 0.8rem; }
+            #modal-notulen { padding: 0.5rem !important; }
+            #modal-notulen > div {
+                width: 100% !important;
+                max-width: none !important;
+                max-height: 94dvh;
+                overflow-y: auto;
+                padding: 0.9rem !important;
+            }
+            #modal-notulen-text {
+                min-height: 62dvh !important;
+                height: 62dvh !important;
+                font-size: 0.9rem !important;
+                line-height: 1.55 !important;
+                resize: vertical;
+            }
+            #modal-notulen > div > .flex:last-child { flex-wrap: wrap; }
+        }
+    
+
+        /* WhatsApp-like inbox and responsive conversation rooms */
+        #page-chat:not(.chat-room-open) #chat-sidebar{grid-column:1/-1}
+        #page-chat.chat-room-open #chat-sidebar{grid-column:auto}
+
+        #page-chat .chat-composer{position:sticky;bottom:0;z-index:35;padding-bottom:max(.75rem,env(safe-area-inset-bottom));background:rgba(18,18,18,.97);backdrop-filter:blur(12px)}
+        #page-chat #chat-input,#page-chat #dm-input{font-size:16px}
+        #page-chat #chat-messages,#page-chat #dm-messages{scroll-padding-bottom:1rem}
+        @media(max-width:767px){#page-chat.chat-room-open #chat-sidebar{display:none!important}#page-chat #chat-room-panel{width:100%;min-width:0}}
+        /* MEETING CREW: composer tetap terlihat dan menyesuaikan keyboard HP. */
+        #page-chat { --chat-keyboard-offset: 0px; }
+        #page-chat .chat-composer {
+            position: sticky;
+            bottom: 0;
+            z-index: 35;
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+            background: rgba(18,18,18,.97);
+            backdrop-filter: blur(12px);
+        }
+        #page-chat .chat-compose-field { min-height: 3rem; }
+        #page-chat #chat-input { width: 100%; font-size: 16px; }
+        #page-chat #chat-messages { scroll-padding-bottom: 1rem; }
+        @media (max-width: 640px) {
+            #page-chat .chat-composer { gap: .45rem; }
+            #page-chat .chat-compose-field { gap: .25rem; padding-left: .35rem; padding-right: .35rem; }
+            #page-chat .chat-compose-field button { width: 2.5rem; height: 2.5rem; }
+        }
+/* Full-screen chat room */
+#page-chat.chat-room-open{position:fixed!important;inset:0!important;z-index:90!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#08080c!important}
+#page-chat.chat-room-open>button:first-child{display:none!important}
+#page-chat.chat-room-open>.grid{display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
+#page-chat.chat-room-open #chat-sidebar{display:none!important}
+#page-chat.chat-room-open #chat-room-panel{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;overflow:hidden!important}
+#page-chat.chat-room-open #direct-chat-card:not(.hidden),#page-chat.chat-room-open #group-chat-card:not(.hidden){height:100%!important;min-height:0!important;max-height:none!important;border-radius:0!important;display:flex!important;flex-direction:column!important}
+#page-chat.chat-room-open #direct-chat-card.hidden,#page-chat.chat-room-open #group-chat-card.hidden{display:none!important}
+#page-chat.chat-room-open #direct-chat-card>#dm-messages,#page-chat.chat-room-open #group-chat-card>#chat-messages{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important}
+#page-chat.chat-room-open .chat-composer{flex:0 0 auto!important;position:sticky!important;bottom:0!important}
+#page-chat.chat-room-open #direct-chat-card>div:first-child button,#page-chat.chat-room-open #group-chat-card>div:first-child button{display:inline-flex!important}
+#page-chat .chat-composer>button{flex:0 0 auto}
+#page-chat .chat-compose-field{min-width:0}
+
+
+/* WhatsApp-inspired chat bubbles: clean, compact, and consistent across DM/group. */
+#page-chat #chat-messages,#page-chat #dm-messages{display:flex;flex-direction:column;gap:3px!important;padding:12px!important;background-color:#080b10!important}
+#page-chat .gh-chat-row{display:flex;width:100%;margin:2px 0;align-items:flex-end}
+#page-chat .gh-chat-row.is-own{justify-content:flex-end}
+#page-chat .gh-chat-row.is-other{justify-content:flex-start}
+#page-chat .gh-chat-row.same-sender{margin-top:0}
+#page-chat .gh-chat-avatar{width:28px;height:28px;min-width:28px;object-fit:cover;border-radius:999px;border:1px solid rgba(96,165,250,.55);box-shadow:0 2px 8px rgba(0,0,0,.35);margin:0 6px 3px}
+#page-chat .gh-chat-row.same-sender .gh-chat-avatar{visibility:hidden}
+#page-chat .gh-chat-bubble{position:relative;max-width:min(82%,520px);padding:7px 10px 5px;border:0!important;border-radius:14px!important;box-shadow:0 1px 1px rgba(0,0,0,.22);overflow-wrap:anywhere}
+#page-chat .gh-chat-bubble.is-own{background:#7f1d1d!important;border-radius:14px 4px 14px 14px!important}
+#page-chat .gh-chat-bubble.is-other{background:#252a32!important;border-radius:4px 14px 14px 14px!important}
+#page-chat .gh-chat-sender{font-size:11px;font-weight:700;color:#93c5fd;margin:0 0 3px;line-height:1.25}
+#page-chat .gh-chat-body{font-size:14px;line-height:1.42;color:#f8fafc;white-space:pre-wrap;overflow-wrap:anywhere}
+#page-chat .gh-chat-meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:3px;font-size:10px;line-height:1;color:#c4cbd5;white-space:nowrap}
+#page-chat .gh-chat-ticks{font-size:12px;letter-spacing:-2px;color:#9ca3af}
+#page-chat .gh-chat-ticks.is-read{color:#67d5f5}
+#page-chat .gh-chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;padding:2px 3px;font-size:10px;opacity:.88}
+#page-chat .gh-chat-actions button{padding:1px 0}
+#page-chat .gh-chat-bubble .gh-chat-quote{margin:0 0 6px;padding:5px 7px;border-left:3px solid #60a5fa;border-radius:5px;background:rgba(0,0,0,.2);font-size:11px;color:#d1d5db}
+#page-chat .gh-chat-bubble .gh-chat-shared{max-width:100%}
+@media(max-width:640px){#page-chat .gh-chat-bubble{max-width:88%}#page-chat .gh-chat-body{font-size:14px}#page-chat #chat-messages,#page-chat #dm-messages{padding:10px!important}}
+
+
+/* Swipe-to-reveal chat actions, with reactions outside message bubbles. */
+#page-chat .gh-chat-stack{display:flex;flex-direction:column;max-width:min(88%,560px);min-width:0}
+#page-chat .gh-chat-row.is-own .gh-chat-stack{align-items:flex-end}
+#page-chat .gh-chat-row.is-other .gh-chat-stack{align-items:flex-start}
+#page-chat .gh-chat-bubble{max-width:100%;touch-action:pan-y;user-select:text}
+#page-chat .gh-chat-swipe-actions{display:flex;align-items:center;gap:12px;max-height:0;overflow:hidden;opacity:0;transform:translateY(-3px);transition:max-height .18s ease,opacity .18s ease,transform .18s ease;padding:0 5px;font-size:11px}
+#page-chat .gh-chat-row.actions-open .gh-chat-swipe-actions{max-height:44px;opacity:1;transform:translateY(0);padding-top:6px}
+#page-chat .gh-chat-swipe-actions button{white-space:nowrap}
+#page-chat .gh-chat-swipe-actions .gh-action-delete{color:#fca5a5}
+
+/* Fix sentuhan kolom pesan MEETING CREW pada layar sentuh */
+#page-chat.chat-room-open #group-chat-card{position:relative!important;isolation:isolate}
+#page-chat.chat-room-open #group-chat-card .chat-composer{position:relative!important;z-index:100!important;pointer-events:auto!important;flex-shrink:0!important}
+#page-chat.chat-room-open #group-chat-card .chat-compose-field,
+#page-chat.chat-room-open #group-chat-card #chat-input{position:relative!important;z-index:101!important;pointer-events:auto!important;touch-action:manipulation!important}
+#page-chat.chat-room-open #group-chat-card #chat-input{display:block!important;min-width:0!important;opacity:1!important;-webkit-user-select:text!important;user-select:text!important}
+
+
+/* Crew Hub: rapat, ringkas, dan semua kotak berukuran seragam */
+/* Crew Hub & Anda: beri sedikit ruang dari header di HP. */
+@media(max-width:640px){
+  #main-app main.compact-page-top{padding-top:1.25rem!important;}
+}
+#page-crewhub>.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(min-width:640px){#page-crewhub>.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:900px){#page-crewhub>.grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+#page-crewhub>.mb-4{margin-bottom:.55rem!important}
+#page-crewhub .crew-hub-tile{height:78px!important;min-height:78px!important;max-height:78px!important;gap:0!important;padding:.35rem!important}
+#page-crewhub .crew-hub-tile>i{font-size:.9rem!important;margin:0 0 .18rem!important}
+#page-crewhub .crew-hub-tile>b{font-size:.95rem!important;line-height:1.05!important}
+#page-crewhub .crew-hub-tile>span{font-size:8px!important;line-height:1.1!important;margin-top:.12rem!important}
+#page-crewhub>.grid{gap:.35rem!important}
+#page-anda>.glass-panel{padding:1rem!important}
+#page-anda>.glass-panel>div{gap:.75rem!important}
+#page-anda .flex.flex-col{gap:.75rem!important}
+#page-anda .flex.items-center.rounded-xl{padding:.65rem!important}
+@media(min-width:640px){#page-crewhub .crew-hub-tile{height:88px!important;min-height:88px!important;max-height:88px!important}}
+/* Chat room uses its own back button; hide the global header to prevent stacked back controls. */
+#main-app.chat-room-mode>nav{display:none!important}
+#page-chat.chat-room-open .chat-room-back{width:2.5rem!important;height:2.5rem!important;min-width:2.5rem!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 2.5rem!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:9999px!important;background:rgba(0,0,0,.28)!important;margin:0!important;padding:0!important;position:relative!important}
+#page-chat.chat-room-open #direct-chat-card>div:first-child,#page-chat.chat-room-open #group-chat-card>div:first-child{min-height:3.75rem!important;gap:.65rem!important;padding:.65rem .85rem!important;align-items:center!important}
+#page-chat.chat-room-open #direct-chat-card>div:first-child>div,#page-chat.chat-room-open #group-chat-card>div:first-child>div{min-width:0!important;flex:1 1 auto!important}
+#page-chat.chat-room-open #dm-status,#page-chat.chat-room-open #chat-connection{flex:0 0 auto!important;white-space:nowrap!important}
+
+/* Header room grup: tombol kembali, identitas/online, dan koneksi punya kolom sendiri. */
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;min-height:68px!important;padding:10px 14px!important}
+#page-chat.chat-room-open #group-chat-header .chat-room-back{width:40px!important;height:40px!important;min-width:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;margin:0!important;padding:0!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:50%!important;background:rgba(0,0,0,.3)!important;color:#fff!important}
+#page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:2px!important;min-width:0!important;flex:1 1 auto!important}
+#page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{margin:0!important;line-height:1.2!important;white-space:nowrap!important}
+#page-chat.chat-room-open #group-chat-header .gh-online-status{display:inline-flex!important;align-items:center!important;gap:5px!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;color:#86efac!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important}
+#page-chat.chat-room-open #group-chat-header .gh-chat-connection{justify-self:end!important;display:inline-flex!important;align-items:center!important;max-width:108px!important;padding:5px 8px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:999px!important;background:rgba(0,0,0,.22)!important;color:#d1d5db!important;font-size:9px!important;line-height:1.2!important;white-space:nowrap!important}
+@media(max-width:380px){#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{grid-template-columns:36px minmax(0,1fr) auto!important;gap:8px!important;padding:9px 10px!important}#page-chat.chat-room-open #group-chat-header .chat-room-back{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}#page-chat.chat-room-open #group-chat-header .gh-chat-connection{max-width:78px!important;padding:4px 6px!important;font-size:8px!important}}
+/* Header HP MEETING CREW: tombol Back, nama grup, dan status online sejajar; koneksi di baris kedua. */
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;grid-template-rows:30px 18px!important;align-items:center!important;column-gap:10px!important;row-gap:2px!important;min-height:66px!important;padding:8px 12px!important}
+ #page-chat.chat-room-open #group-chat-header .chat-room-back{grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px!important;line-height:1.2!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2 i{margin-right:5px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-online-status{flex:0 0 auto!important;font-size:9px!important;line-height:1.2!important;white-space:nowrap!important}
+ #page-chat.chat-room-open #group-chat-header .gh-chat-connection{grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:start!important;max-width:100%!important;padding:2px 7px!important;font-size:8px!important;line-height:1.2!important}
+}
+@media(max-width:380px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{grid-template-columns:34px minmax(0,1fr)!important;column-gap:8px!important;padding:8px 9px!important}
+ #page-chat.chat-room-open #group-chat-header .chat-room-back{width:33px!important;height:33px!important;min-width:33px!important;flex-basis:33px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{gap:5px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{font-size:12px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-online-status{font-size:8px!important}
+}
+.gh-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:10px;font-weight:800;flex:0 0 auto}
+
+/* WhatsApp-style message interactions */
+#page-chat .gh-chat-bubble{transition:transform .18s ease;will-change:transform;touch-action:pan-y}
+#gh-chat-message-menu{position:fixed;z-index:99999;background:#202631;border:1px solid #46505f;border-radius:14px;padding:8px;box-shadow:0 14px 38px rgba(0,0,0,.55);color:#f8fafc}
+#gh-chat-message-menu .gh-chat-menu-actions{display:flex;flex-direction:column;padding-top:5px}
+#gh-chat-message-menu .gh-chat-menu-actions button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 9px;font-size:13px;border-radius:8px}
+#gh-chat-message-menu .gh-chat-menu-actions button i{width:16px;color:#cbd5e1}
+#gh-chat-message-menu .gh-chat-menu-actions button:active{background:#374151}
+#gh-chat-message-menu .gh-chat-menu-actions button.danger,#gh-chat-message-menu .gh-chat-menu-actions button.danger i{color:#fca5a5}
+
+/* Mobile layout cleanup v1.0.16: consistent field sizing and no horizontal overflow. */
+@media (max-width: 640px) {
+  #main-app .page-section,
+  #main-app .page-section > .glass-panel,
+  #main-app .page-section .tab-content,
+  #main-app .page-section .glass-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #main-app .page-section .grid,
+  #main-app .page-section .flex {
+    min-width: 0 !important;
+  }
+  #main-app .page-section .grid > *,
+  #main-app .page-section .flex > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #main-app .page-section input:not([type="checkbox"]):not([type="radio"]),
+  #main-app .page-section select,
+  #main-app .page-section textarea {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 42px;
+  }
+  #main-app .page-section button {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 40px;
+    line-height: 1.25;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  #main-app .page-section .overflow-x-auto,
+  #main-app .page-section table {
+    max-width: 100% !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form {
+    padding: .85rem !important;
+    gap: .65rem !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form > input:not([type="hidden"]) {
+    display: block;
+    margin: 0 !important;
+    padding: .75rem !important;
+    border-radius: .65rem !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form > .grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: .6rem !important;
+    width: 100% !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form > .grid > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form > .grid button {
+    width: 100% !important;
+    padding-left: .4rem !important;
+    padding-right: .4rem !important;
+    font-size: 11px !important;
+  }
+  #tab-tim-jadwal #crew-schedule-form p {
+    line-height: 1.5 !important;
+  }
+  #tab-tim-jadwal #crew-schedule-list article {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  #tab-tim-jadwal #crew-schedule-list article .flex {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: .5rem !important;
+  }
+  #tab-tim-jadwal #crew-schedule-list article button {
+    flex: 1 1 125px !important;
+  }
+  #tab-tim-jadwal #crew-calendar-grid > *,
+  #tab-tim-jadwal #crew-weekdays > * {
+    min-width: 0 !important;
+  }
+}
+
+
+/* FINAL OVERRIDE: header room grup pada HP — satu baris identitas, koneksi di bawah. */
+@media (max-width: 767px) {
+  #page-chat.chat-room-open #group-chat-card #group-chat-header.gh-group-chat-header {
+    box-sizing:border-box!important;display:grid!important;
+    grid-template-columns:38px minmax(0,1fr)!important;
+    grid-template-rows:minmax(28px,auto) 18px!important;
+    align-items:center!important;column-gap:10px!important;row-gap:3px!important;
+    width:100%!important;min-height:68px!important;height:auto!important;
+    padding:8px 12px!important;overflow:hidden!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header > .chat-room-back {
+    grid-column:1!important;grid-row:1 / 3!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    justify-self:center!important;align-self:center!important;
+    box-sizing:border-box!important;width:36px!important;height:36px!important;
+    min-width:36px!important;max-width:36px!important;flex:none!important;margin:0!important;padding:0!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header > .gh-group-chat-heading {
+    grid-column:2!important;grid-row:1!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:space-between!important;gap:8px!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;flex:none!important;margin:0!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header .gh-group-chat-heading h2 {
+    display:block!important;flex:1 1 auto!important;min-width:0!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;font-size:14px!important;line-height:20px!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header .gh-online-status {
+    display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+    margin:0!important;padding:0!important;white-space:nowrap!important;
+    font-size:9px!important;line-height:16px!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header > .gh-chat-connection {
+    grid-column:2!important;grid-row:2!important;justify-self:start!important;align-self:center!important;
+    display:inline-flex!important;box-sizing:border-box!important;
+    width:max-content!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:2px 7px!important;overflow:hidden!important;text-overflow:ellipsis!important;
+    white-space:nowrap!important;font-size:8px!important;line-height:12px!important;
+  }
+}
+@media (max-width: 380px) {
+  #page-chat.chat-room-open #group-chat-card #group-chat-header.gh-group-chat-header {
+    grid-template-columns:34px minmax(0,1fr)!important;column-gap:8px!important;padding:8px 9px!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header > .chat-room-back {
+    width:33px!important;height:33px!important;min-width:33px!important;max-width:33px!important;
+  }
+  #page-chat.chat-room-open #group-chat-card #group-chat-header .gh-group-chat-heading h2 {font-size:12px!important}
+  #page-chat.chat-room-open #group-chat-card #group-chat-header .gh-online-status {font-size:8px!important}
+}
+
+
+/* GHOUSTORY CONTROL ROOM — DARK MINIMALIST DESIGN LAYER */
+:root{--gcr-bg:#101116;--gcr-surface:#191b22;--gcr-raised:#20232c;--gcr-border:rgba(255,255,255,.075);--gcr-text:#f1f2f5;--gcr-muted:#969ba8;--gcr-red:#b95b67;--gcr-blue:#648bc2;--gcr-control:12px;--gcr-card:18px;--gcr-modal:24px}
+html{background:var(--gcr-bg)}
+body{background:var(--gcr-bg)!important;color:var(--gcr-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,input,textarea,select{font-family:Inter,sans-serif}
+button,input,textarea,select{border-radius:var(--gcr-control)}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid rgba(100,139,194,.72);outline-offset:2px}
+nav{background:rgba(16,17,22,.94)!important;border-color:var(--gcr-border)!important;box-shadow:0 8px 28px rgba(0,0,0,.16)!important;backdrop-filter:blur(18px)}
+nav>.container,main.container{width:min(100%,1440px);margin-inline:auto}
+.page-section{color:var(--gcr-text)}
+.page-section .glass-panel,.page-section [class*="bg-darkCard"],.page-section .bg-gray-900,.page-section .bg-gray-800{border-radius:var(--gcr-card)}
+.glass-panel{background:rgba(25,27,34,.92)!important;border-color:var(--gcr-border)!important;box-shadow:0 8px 26px rgba(0,0,0,.13)!important;backdrop-filter:blur(12px)}
+#page-chat #chat-sidebar,#page-chat #direct-chat-card,#page-chat #group-chat-card{border-radius:var(--gcr-card)!important;border-color:var(--gcr-border)!important;overflow:hidden}
+#page-chat #chat-sidebar>div:first-child{background:#1d2028!important}
+#page-chat .chat-list-row{border-radius:14px!important;background:#20232b!important;border-color:var(--gcr-border)!important}
+#page-chat .chat-composer,#page-chat .chat-compose-field{border-radius:16px!important}
+#page-chat .gh-chat-bubble.is-own{background:#63343c!important;border-radius:16px 6px 16px 16px!important}
+#page-chat .gh-chat-bubble.is-other{background:#272b34!important;border-radius:6px 16px 16px 16px!important}
+#page-chat .gh-chat-quote{border-radius:10px!important}
+input,select,textarea{background-color:#171920!important;border-color:rgba(255,255,255,.11)!important;color:var(--gcr-text)!important}
+input::placeholder,textarea::placeholder{color:#777e8c!important}
+input:focus,textarea:focus,select:focus{border-color:rgba(100,139,194,.62)!important;box-shadow:0 0 0 3px rgba(100,139,194,.10)!important}
+#user-menu,#notification-panel{border-radius:16px!important;border-color:var(--gcr-border)!important;background:#1b1d25!important}
+#bottom-navigation{border-radius:22px!important;border:1px solid var(--gcr-border)!important;background:rgba(24,26,33,.94)!important;box-shadow:0 12px 36px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+@media(min-width:768px){nav{padding-inline:clamp(1rem,3vw,2.5rem)!important}main.container{padding-inline:clamp(1rem,3vw,2.5rem)!important}#page-chat:not(.chat-room-open){max-width:1240px!important}}
+@media(max-width:767px){nav{padding:.7rem .8rem!important}main.container{padding-inline:.8rem!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* GHOUSTORY CONTROL ROOM — HOME REDESIGN PASS 2 */
+#page-home{width:100%;padding:clamp(1.4rem,3.5vw,3rem) 0 2rem}
+#page-home>h2{
+  width:100%;margin:0 auto clamp(1.35rem,3vw,2.2rem)!important;
+  color:#e9eaf0;font-family:Inter,sans-serif!important;
+  font-size:clamp(1rem,1.8vw,1.35rem)!important;font-weight:650;
+  letter-spacing:.12em;line-height:1.5;text-align:center;
+}
+#page-home>.grid{
+  width:min(100%,1040px);max-width:1040px!important;
+  margin-inline:auto;gap:clamp(.7rem,1.5vw,1.1rem)!important;
+}
+#page-home>.grid>.glass-panel{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;min-height:156px;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:clamp(1rem,2vw,1.5rem)!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  border-radius:20px!important;
+  background:#1b1e26!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.10)!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+#page-home>.grid>.glass-panel::before{
+  content:"";position:absolute;inset:0 14% auto;height:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent,rgba(185,91,103,.42),rgba(100,139,194,.42),transparent);
+  opacity:.72;
+}
+#page-home>.grid>.glass-panel:hover{
+  transform:translateY(-2px);
+  border-color:rgba(130,145,177,.28)!important;
+  background:#20232c!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.15)!important;
+}
+#page-home>.grid>.glass-panel>i{
+  margin-bottom:.85rem!important;font-size:1.55rem!important;
+  color:#aeb4c1!important;opacity:.9;
+}
+#page-home>.grid>.glass-panel h3{
+  max-width:100%;color:#e8eaf0!important;
+  font-size:clamp(.76rem,1vw,.88rem)!important;
+  font-weight:600;line-height:1.45;letter-spacing:.005em;
+}
+#notification-popover{
+  border:1px solid rgba(255,255,255,.09)!important;
+  border-radius:20px!important;background:#191b22!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.34)!important;
+}
+@media(min-width:768px){
+  #page-home{padding-top:2.7rem}
+  #page-home>.grid>.glass-panel{min-height:172px}
+}
+@media(max-width:767px){
+  #page-home{padding-top:1.25rem;padding-bottom:1.5rem}
+  #page-home>h2{letter-spacing:.09em;margin-bottom:1.25rem!important}
+  #page-home>.grid{gap:.7rem!important}
+  #page-home>.grid>.glass-panel{min-height:126px;padding:.9rem .65rem!important;border-radius:17px!important}
+  #page-home>.grid>.glass-panel>i{font-size:1.35rem!important;margin-bottom:.65rem!important}
+  #page-home>.grid>.glass-panel h3{font-size:.76rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home>.grid>.glass-panel{transition:none}
+}
+
+
+/* HOME INTERACTION POLISH — keyboard focus and touch feedback */
+#page-home>.grid>.glass-panel{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#page-home>.grid>.glass-panel:focus-visible{
+  outline:2px solid rgba(100,139,194,.82)!important;
+  outline-offset:3px;
+  border-color:rgba(100,139,194,.55)!important;
+}
+#page-home>.grid>.glass-panel:active{transform:scale(.985)}
+@media(hover:none){
+  #page-home>.grid>.glass-panel:hover{transform:none}
+  #page-home>.grid>.glass-panel:active{
+    background:#242731!important;
+    border-color:rgba(130,145,177,.32)!important;
+  }
+}
+
+
+/* GHOUSTORY CONTROL ROOM — SIMPLE HOME */
+#page-home{padding:1.5rem 0 2rem!important}
+#page-home .gcr-home-shell{width:min(100%,980px);margin:0 auto}
+#page-home .gcr-home-heading{margin:0 0 1.5rem;padding:0 0 1.25rem;border-bottom:1px solid rgba(255,255,255,.07)}
+#page-home .gcr-home-heading p{margin:0 0 .45rem;color:#a66b75;font-size:.62rem;font-weight:700;letter-spacing:.12em}
+#page-home .gcr-home-heading h1{margin:0;color:#f1f2f5;font-family:Inter,sans-serif;font-size:clamp(1.45rem,3vw,2rem);font-weight:600;letter-spacing:-.04em}
+#page-home .gcr-home-heading span{display:block;margin-top:.4rem;color:#9299a7;font-size:.82rem}
+#page-home .gcr-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#page-home .gcr-home-item{width:100%;min-height:82px;display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid rgba(255,255,255,.065);border-radius:16px;background:#1c1f27;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+#page-home .gcr-home-item:hover{background:#232630;border-color:rgba(255,255,255,.13)}
+#page-home .gcr-home-item:focus-visible{outline:2px solid rgba(105,139,190,.8);outline-offset:2px}
+#page-home .gcr-home-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;font-size:1rem}
+#page-home .gcr-home-icon.gcr-red{background:rgba(174,78,91,.12);color:#c17b84}
+#page-home .gcr-home-icon.gcr-blue{background:rgba(83,119,171,.14);color:#8da8ce}
+#page-home .gcr-home-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+#page-home .gcr-home-copy b{color:#edf0f5;font-size:.88rem;font-weight:600;line-height:1.3}
+#page-home .gcr-home-copy small{color:#9299a7;font-size:.72rem;line-height:1.4}
+#page-home .gcr-home-chevron{color:#737c8b;font-size:.68rem}
+@media(max-width:767px){
+ #page-home{padding:.8rem 0 1.5rem!important}
+ #page-home .gcr-home-heading{margin-bottom:1rem;padding-bottom:1rem}
+ #page-home .gcr-home-heading span{font-size:.75rem}
+ #page-home .gcr-home-grid{grid-template-columns:1fr;gap:8px}
+ #page-home .gcr-home-item{min-height:72px;padding:10px 12px;border-radius:14px}
+ #page-home .gcr-home-icon{width:39px;height:39px;flex-basis:39px;border-radius:12px}
+ #page-home .gcr-home-copy b{font-size:.84rem}
+ #page-home .gcr-home-copy small{font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){#page-home .gcr-home-item{transition:none}}
+ 
+
+/* GCR REDESIGN — HOME + MYSTICAL NAV */
+#page-home{background:#f3f0e9!important;color:#24252b!important;border-radius:26px;padding:clamp(1.25rem,3vw,2.4rem)!important;margin:1rem auto 2rem;max-width:1120px;min-height:calc(100vh - 11rem)}
+#page-home .gcr-home-shell{width:min(100%,980px);margin:0 auto}
+#page-home .gcr-home-heading{border-bottom:1px solid #ded9cf;padding-bottom:1.4rem;margin-bottom:1.6rem}
+#page-home .gcr-home-heading p{color:#a84b55;letter-spacing:.16em;font-size:.65rem}
+#page-home .gcr-home-heading h1{color:#24252b;font-size:clamp(1.65rem,3vw,2.25rem);font-weight:650;letter-spacing:-.055em}
+#page-home .gcr-home-heading span{color:#77766f;font-size:.86rem}
+#page-home .gcr-home-grid{gap:13px}
+#page-home .gcr-home-item{min-height:88px;background:#fffdfa;border:1px solid #e7e1d7;border-radius:19px;padding:15px 17px;box-shadow:0 3px 12px rgba(48,40,30,.035)}
+#page-home .gcr-home-item:hover{background:#fff;border-color:#d7c9c0;box-shadow:0 7px 20px rgba(48,40,30,.07);transform:translateY(-1px)}
+#page-home .gcr-home-icon,#page-home .gcr-home-icon.gcr-red,#page-home .gcr-home-icon.gcr-blue{background:#f0ece5;color:#55545a;border-radius:14px;font-size:1.08rem}
+#page-home .gcr-home-item:hover .gcr-home-icon{background:#f7e8e8;color:#a84b55}
+#page-home .gcr-home-copy b{color:#292a30;font-size:.91rem}
+#page-home .gcr-home-copy small{color:#858178;font-size:.74rem}
+#page-home .gcr-home-chevron{color:#aaa39a}
+#bottom-navigation{width:auto;min-width:260px;max-width:min(94vw,430px);padding:7px;border:1px solid rgba(255,255,255,.09);background:rgba(35,36,42,.94);border-radius:999px;box-shadow:0 12px 35px rgba(22,20,20,.2)}
+#bottom-navigation>div{display:flex;align-items:center;justify-content:center;gap:5px}
+#bottom-navigation .bottom-nav-item{min-width:48px;min-height:46px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:9px;padding:0 14px;border-radius:999px;color:#c5c2bd;transition:width .2s ease,background .2s ease,color .2s ease}
+#bottom-navigation .bottom-nav-item>span:nth-child(2){display:none;font-size:12px;font-weight:600;white-space:nowrap;text-transform:none!important;letter-spacing:normal!important}
+#bottom-navigation .bottom-nav-item.active{color:#fff;background:#a94d58;box-shadow:none;padding:0 17px}
+#bottom-navigation .bottom-nav-item.active>span:nth-child(2){display:inline}
+#bottom-navigation .bottom-nav-item>span:first-child>i:first-child{font-size:17px}
+#bottom-navigation #nav-profile-avatar{width:22px;height:22px}
+@media(max-width:767px){
+ #page-home{margin:.45rem auto 1.5rem;border-radius:22px;min-height:calc(100vh - 10rem);padding:1.2rem!important}
+ #page-home .gcr-home-grid{grid-template-columns:1fr;gap:9px}
+ #page-home .gcr-home-item{min-height:76px;padding:11px 13px;border-radius:16px}
+ #bottom-navigation{bottom:max(.7rem,env(safe-area-inset-bottom));}
+}
+@media(min-width:768px){
+ #page-home{margin-top:1.4rem}
+}
+
+
+/* GCR HOME REVISION — cream canvas and square feature tiles */
+:root { color-scheme: light; }
+html, body { background-color: #f3f0e9 !important; }
+body { color: #292a30; }
+main.container { background: transparent !important; }
+#page-home {
+  background: #f3f0e9 !important;
+  color: #24252b !important;
+}
+#page-home .gcr-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#page-home .gcr-home-item {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  height: auto;
+  padding: clamp(13px, 2vw, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  text-align: center;
+  background: #fffdfa;
+  border: 1px solid #e7e1d7;
+  border-radius: 21px;
+  box-shadow: 0 3px 12px rgba(48,40,30,.035);
+}
+#page-home .gcr-home-icon,
+#page-home .gcr-home-icon.gcr-red,
+#page-home .gcr-home-icon.gcr-blue {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border-radius: 17px;
+  background: #f0ece5;
+  color: #55545a;
+  font-size: 1.45rem;
+}
+#page-home .gcr-home-copy {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+#page-home .gcr-home-copy b {
+  color: #292a30;
+  max-width: 15ch;
+  font-size: clamp(.82rem, 1.2vw, .98rem);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+#page-home .gcr-home-chevron { display: none; }
+#page-home .gcr-home-item:hover {
+  background: #fff;
+  border-color: #d7c9c0;
+  box-shadow: 0 7px 20px rgba(48,40,30,.07);
+  transform: translateY(-2px);
+}
+#page-home .gcr-home-item:hover .gcr-home-icon {
+  background: #f7e8e8;
+  color: #a84b55;
+}
+@media(max-width:767px) {
+  #page-home {
+    margin: .45rem auto 1.5rem;
+    border-radius: 22px;
+    min-height: calc(100vh - 10rem);
+    padding: 1.2rem !important;
+  }
+  #page-home .gcr-home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  #page-home .gcr-home-item {
+    padding: 12px 9px;
+    border-radius: 17px;
+    gap: 10px;
+  }
+  #page-home .gcr-home-icon,
+  #page-home .gcr-home-icon.gcr-red,
+  #page-home .gcr-home-icon.gcr-blue {
+    width: 49px;
+    height: 49px;
+    flex-basis: 49px;
+    border-radius: 15px;
+    font-size: 1.25rem;
+  }
+}
+
+
+        /* Home tiles: tanpa garis border, tetap terpisah lewat bayangan lembut. */
+        #page-home .gcr-home-item { border: 0 !important; }
+        #page-home .gcr-home-item:hover { border-color: transparent !important; }
+    
+
+        /* HOME FINISH — ruang judul lebih lega, tanpa garis pemisah. */
+        #page-home .gcr-home-heading {
+          border-bottom: 0 !important;
+          padding-bottom: 0 !important;
+          margin-bottom: 1.8rem !important;
+        }
+        #page-home .gcr-home-item {
+          min-width: 0;
+          box-shadow: 0 3px 14px rgba(48,40,30,.045);
+        }
+        #page-home .gcr-home-item:hover {
+          box-shadow: 0 7px 20px rgba(48,40,30,.075);
+        }
+        @media(max-width:767px) {
+          #page-home .gcr-home-heading { margin-bottom: 1.25rem !important; }
+          #page-home .gcr-home-grid { column-gap: 10px; row-gap: 12px; }
+        }
+
+        /* HOME POLISH — state interaksi tetap halus tanpa mengembalikan border. */
+        #page-home .gcr-home-item {
+          border: 0 !important;
+          transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        #page-home .gcr-home-item:hover {
+          border: 0 !important;
+          background: #fff !important;
+          box-shadow: 0 6px 18px rgba(48,40,30,.065);
+          transform: translateY(-1px);
+        }
+        #page-home .gcr-home-item:focus-visible {
+          outline: 2px solid #9aabc2;
+          outline-offset: 3px;
+        }
+        #page-home .gcr-home-item:hover .gcr-home-icon {
+          background: #f7e8e8;
+          color: #a84b55;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          #page-home .gcr-home-item { transition: none; }
+        }
+
+
+/* GCR THEME DIRECTION — dark canvas, cream as a restrained accent */
+html, body {
+  background-color: #17181e !important;
+  color: #e9e3d8;
+}
+#main-app { background: #17181e !important; }
+main.container { background: transparent !important; }
+nav.sticky {
+  background: rgba(20,21,27,.97) !important;
+  border-bottom-color: rgba(169,77,88,.42) !important;
+}
+#page-home {
+  background: transparent !important;
+  color: #eee8dd !important;
+}
+#page-home .gcr-home-heading p {
+  color: #c18c82 !important;
+}
+#page-home .gcr-home-heading h1 {
+  color: #eee8dd !important;
+}
+#page-home .gcr-home-heading span {
+  color: #aaa6a0 !important;
+}
+#page-home .gcr-home-item {
+  background: #23252d !important;
+  color: #eee8dd !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.16) !important;
+}
+#page-home .gcr-home-item:hover {
+  background: #292b34 !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.24) !important;
+}
+#page-home .gcr-home-icon,
+#page-home .gcr-home-icon.gcr-red,
+#page-home .gcr-home-icon.gcr-blue {
+  background: #e9dfcf !important;
+  color: #514b4a !important;
+}
+#page-home .gcr-home-copy b {
+  color: #eee8dd !important;
+}
+#page-home .gcr-home-item:hover .gcr-home-icon {
+  background: #f0e4d2 !important;
+  color: #91434d !important;
+}
+#bottom-navigation {
+  background: rgba(29,30,37,.96) !important;
+  border-color: rgba(233,223,207,.12) !important;
+}
+#bottom-navigation .bottom-nav-item.active {
+  background: #a94d58 !important;
+  color: #fff !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-home .gcr-home-item { transition: none; }
+}
+
+
+/* HEADER POLISH — align the top bar with the dark + cream palette */
+#main-app > nav.sticky {
+  background: rgba(23,24,30,.97) !important;
+  border-bottom: 1px solid rgba(233,223,207,.10) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.14) !important;
+}
+#header-page-title { color: #eee8dd !important; }
+#header-page-subtitle { color: #c18c82 !important; }
+#main-app > nav #header-online-button,
+#main-app > nav #header-notification-button {
+  border: 1px solid rgba(233,223,207,.13) !important;
+  background: #252730 !important;
+  color: #e9dfcf !important;
+  box-shadow: none !important;
+}
+#main-app > nav #header-online-button {
+  color: #a8c7b0 !important;
+}
+#main-app > nav #header-online-count {
+  background: #557d63 !important;
+}
+#main-app > nav button[aria-label="Tulis naskah"] {
+  border: 1px solid rgba(169,77,88,.30) !important;
+  background: #38272d !important;
+  color: #eadfd0 !important;
+  box-shadow: none !important;
+}
+#main-app > nav #header-notification-button:hover,
+#main-app > nav #header-online-button:hover,
+#main-app > nav button[aria-label="Tulis naskah"]:hover {
+  background: #30323c !important;
+}
+#main-app > nav #notification-popover {
+  background: #22242c !important;
+  border-color: rgba(233,223,207,.14) !important;
+}
+
+
+/* GCR DESIGN SYSTEM — extend approved Home palette across workspace pages */
+#main-app .page-section:not(#page-home) {
+  color: #eee8dd !important;
+}
+#main-app .page-section:not(#page-home) h1,
+#main-app .page-section:not(#page-home) h2,
+#main-app .page-section:not(#page-home) h3,
+#main-app .page-section:not(#page-home) h4 {
+  color: #eee8dd;
+}
+#main-app .page-section:not(#page-home) .glass-panel,
+#main-app .page-section:not(#page-home) details.glass-panel,
+#main-app .page-section:not(#page-home) .crew-hub-tile {
+  background: #22242c !important;
+  border-color: rgba(233,223,207,.12) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.14) !important;
+}
+#main-app .page-section:not(#page-home) .glass-panel .glass-panel {
+  background: #282a33 !important;
+  border-color: rgba(233,223,207,.10) !important;
+  box-shadow: none !important;
+}
+#main-app .page-section:not(#page-home) .big-tab-btn {
+  background: #252730 !important;
+  border: 1px solid rgba(233,223,207,.12) !important;
+  color: #dcd5c9 !important;
+  box-shadow: none !important;
+}
+#main-app .page-section:not(#page-home) .big-tab-btn i {
+  color: #d9cbb8 !important;
+}
+#main-app .page-section:not(#page-home) .big-tab-btn.active,
+#main-app .page-section:not(#page-home) .big-tab-btn[aria-selected="true"] {
+  background: #493038 !important;
+  border-color: rgba(169,77,88,.48) !important;
+  color: #f3e9dc !important;
+}
+#main-app .page-section:not(#page-home) .crew-hub-tile i,
+#main-app .page-section:not(#page-home) .crew-hub-tile b {
+  color: #e6d8c5 !important;
+}
+#main-app .page-section:not(#page-home) summary {
+  color: #eee8dd !important;
+}
+#main-app .page-section:not(#page-home) .chat-list-row {
+  background: #282a33 !important;
+  border-color: rgba(233,223,207,.12) !important;
+}
+#main-app #page-chat #chat-sidebar > div:first-child {
+  background: #292a32 !important;
+}
+#main-app .page-section:not(#page-home) [class*="bg-gradient-to-"] {
+  background: #292a32 !important;
+}
+#main-app .page-section:not(#page-home) [class*="border-red-"],
+#main-app .page-section:not(#page-home) [class*="border-blue-"],
+#main-app .page-section:not(#page-home) [class*="border-purple-"],
+#main-app .page-section:not(#page-home) [class*="border-pink-"],
+#main-app .page-section:not(#page-home) [class*="border-yellow-"],
+#main-app .page-section:not(#page-home) [class*="border-green-"],
+#main-app .page-section:not(#page-home) [class*="border-cyan-"],
+#main-app .page-section:not(#page-home) [class*="border-indigo-"] {
+  border-color: rgba(233,223,207,.13) !important;
+}
+#main-app .page-section:not(#page-home) button[class*="bg-red-"] {
+  background: #82434d !important;
+  color: #fff5eb !important;
+}
+#main-app .page-section:not(#page-home) button[class*="bg-red-"]:hover {
+  background: #98515b !important;
+}
+#main-app .page-section:not(#page-home) button[class*="bg-blue-"] {
+  background: #414e65 !important;
+  color: #f1eee8 !important;
+}
+#main-app .page-section:not(#page-home) button[class*="bg-purple-"],
+#main-app .page-section:not(#page-home) button[class*="bg-pink-"],
+#main-app .page-section:not(#page-home) button[class*="bg-yellow-"],
+#main-app .page-section:not(#page-home) button[class*="bg-green-"],
+#main-app .page-section:not(#page-home) button[class*="bg-cyan-"],
+#main-app .page-section:not(#page-home) button[class*="bg-indigo-"] {
+  background: #343640 !important;
+  color: #e9dfcf !important;
+}
+#main-app .page-section:not(#page-home) input,
+#main-app .page-section:not(#page-home) select,
+#main-app .page-section:not(#page-home) textarea {
+  background-color: #191b22 !important;
+  border-color: rgba(233,223,207,.15) !important;
+  color: #eee8dd !important;
+}
+#main-app .page-section:not(#page-home) input:focus,
+#main-app .page-section:not(#page-home) select:focus,
+#main-app .page-section:not(#page-home) textarea:focus {
+  border-color: rgba(169,77,88,.65) !important;
+  box-shadow: 0 0 0 3px rgba(169,77,88,.12) !important;
+}
+@media (max-width: 767px) {
+  #main-app .page-section:not(#page-home) .glass-panel {
+    border-radius: 16px !important;
+  }
+}
+
+
+
+/* GCR PAGE POLISH — harmonize legacy surfaces without touching behavior */
+#main-app .page-section:not(#page-home):not(#page-chat) .glass-panel,
+#main-app .page-section:not(#page-home):not(#page-chat) .crew-hub-tile {
+  border-radius: 18px !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) .big-tab-btn {
+  border-radius: 14px !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) [class~="bg-black"] {
+  background: #282a33 !important;
+  border-color: rgba(233,223,207,.10) !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) .text-gray-500,
+#main-app .page-section:not(#page-home):not(#page-chat) .text-gray-400 {
+  color: #b7b1a7 !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) .text-gray-300 {
+  color: #d4cec3 !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-orange-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-yellow-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-purple-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-pink-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-cyan-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-indigo-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  [class*="text-blue-"] {
+  color: #d9cdbb !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat)
+  button[class*="bg-orange-"],
+#main-app .page-section:not(#page-home):not(#page-chat)
+  button[class*="bg-amber-"] {
+  background: #82434d !important;
+  color: #fff5eb !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat)
+  button[class*="bg-orange-"]:hover,
+#main-app .page-section:not(#page-home):not(#page-chat)
+  button[class*="bg-amber-"]:hover {
+  background: #98515b !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat)
+  button[class*="bg-gray-"] {
+  background: #343640 !important;
+  border-color: rgba(233,223,207,.12) !important;
+  color: #e9dfcf !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat)
+  input::placeholder,
+#main-app .page-section:not(#page-home):not(#page-chat)
+  textarea::placeholder {
+  color: #85858d !important;
+  opacity: 1;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) .tab-content {
+  color: #e9e3d8;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) .tab-content > .bg-black,
+#main-app .page-section:not(#page-home):not(#page-chat) .tab-content > div.bg-black {
+  box-shadow: 0 3px 12px rgba(0,0,0,.10);
+}
+@media (max-width: 767px) {
+  #main-app .page-section:not(#page-home):not(#page-chat) .glass-panel {
+    border-radius: 16px !important;
+  }
+  #main-app .page-section:not(#page-home):not(#page-chat) .big-tab-btn {
+    min-height: 66px;
+  }
+}
+
+
+
+/* PAGE TITLE ACCENT — muted Ghoustory red */
+#main-app .page-section:not(#page-home):not(#page-chat) h1,
+#main-app .page-section:not(#page-home):not(#page-chat) h2,
+#main-app .page-section:not(#page-home):not(#page-chat) h3,
+#main-app .page-section:not(#page-home):not(#page-chat) h4 {
+  color: #c4777d !important;
+}
+#main-app .page-section:not(#page-home):not(#page-chat) h1 *,
+#main-app .page-section:not(#page-home):not(#page-chat) h2 *,
+#main-app .page-section:not(#page-home):not(#page-chat) h3 *,
+#main-app .page-section:not(#page-home):not(#page-chat) h4 * {
+  color: inherit;
+}
+
+
+
+/* PASSWORD GATES — bring all access panels into the charcoal / cream / muted-red system */
+#kas-access-modal > div,
+#markas-tim-lock > div,
+#ghoustory-group-invite-modal > form {
+  background: #22242c !important;
+  background-image: none !important;
+  border: 1px solid rgba(233,223,207,.16) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.32) !important;
+}
+#kas-access-modal > div > div > span,
+#markas-tim-lock > div > div:first-of-type,
+#ghoustory-group-invite-modal form > div:first-child {
+  border-color: rgba(196,119,125,.35) !important;
+  background: rgba(130,67,77,.18) !important;
+  color: #d9a0a2 !important;
+}
+#kas-access-modal input,
+#markas-tim-lock input,
+#ghoustory-group-invite-modal input {
+  background: #191b22 !important;
+  border: 1px solid rgba(233,223,207,.18) !important;
+  color: #eee8dd !important;
+  border-radius: 12px !important;
+}
+#kas-access-modal input:focus,
+#markas-tim-lock input:focus,
+#ghoustory-group-invite-modal input:focus {
+  border-color: #a94d58 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(169,77,88,.18) !important;
+}
+#kas-access-modal button[onclick="verifyKasAccess()"],
+#markas-tim-lock button[type="submit"],
+#ghoustory-group-invite-submit {
+  background: #82434d !important;
+  background-image: none !important;
+  color: #fff5eb !important;
+  border: 1px solid rgba(196,119,125,.25) !important;
+  box-shadow: none !important;
+}
+#kas-access-modal button[onclick="verifyKasAccess()"]:hover,
+#markas-tim-lock button[type="submit"]:hover,
+#ghoustory-group-invite-submit:hover {
+  background: #98515b !important;
+}
+#kas-access-modal button[onclick="closeKasAccess()"],
+#markas-tim-lock button[onclick="closeMarkasTimLock()"] {
+  background: #30323b !important;
+  border-color: rgba(233,223,207,.14) !important;
+  color: #d9d2c7 !important;
+}
+#markas-tim-lock > div > p:first-of-type {
+  color: #d9a0a2 !important;
+}
+#markas-tim-lock > div > p:last-of-type {
+  color: #918b84 !important;
+}
+#ghoustory-group-invite-status {
+  color: #d9a0a2 !important;
+}
+
+
+    
+    /* LOGIN & WELCOME — finish the shared charcoal / cream / muted-red treatment */
+    #login-screen,
+    #welcome-screen {
+      background: #17181e !important;
+      color: #eee8dd !important;
+    }
+    #login-screen .glass-panel {
+      background: #22242c !important;
+      border: 1px solid rgba(233,223,207,.16) !important;
+      box-shadow: 0 18px 48px rgba(0,0,0,.3) !important;
+    }
+    #login-screen h1,
+    #welcome-screen > div.font-mystery {
+      color: #eee8dd !important;
+    }
+    #login-screen .glass-panel > p,
+    #welcome-screen > p {
+      color: #c9c0b4 !important;
+    }
+    #login-screen #install-app-btn {
+      background: #30323b !important;
+      border-color: rgba(233,223,207,.15) !important;
+      color: #eee8dd !important;
+    }
+    #login-screen #install-app-btn:hover {
+      background: #3a3c46 !important;
+    }
+    #login-screen #login-status,
+    #welcome-screen .text-red-400 {
+      color: #d9a0a2 !important;
+    }
+    #login-screen .text-red-600,
+    #welcome-screen .bg-red-600,
+    #welcome-screen .bg-red-700 {
+      color: #c4777d !important;
+      background-color: #a94d58 !important;
+    }
+    #login-screen .bg-gray-800,
+    #welcome-screen .bg-gray-800 {
+      background-color: #30323b !important;
+    }
+    #login-screen .text-gray-600 {
+      color: #918b84 !important;
+    }
+    #welcome-screen .drop-shadow-\[0_0_28px_rgba\(185\,28\,28\,0\.75\)\] {
+      filter: drop-shadow(0 0 12px rgba(169,77,88,.22)) !important;
+    }
+
+    
+/* CHAT ROOM REFINEMENT — compact header search + restrained pinned message */
+#page-chat.chat-room-open{background:#17181e!important}
+#page-chat.chat-room-open #direct-chat-card,
+#page-chat.chat-room-open #group-chat-card{background:#1d2028!important;border-color:rgba(233,223,207,.13)!important}
+#page-chat.chat-room-open #direct-chat-card>div:first-child,
+#page-chat.chat-room-open #group-chat-header{
+  background:#242630!important;
+  border-bottom:1px solid rgba(233,223,207,.12)!important;
+}
+#page-chat.chat-room-open .gh-dm-header{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  min-height:104px!important;padding:10px 14px!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div{min-width:0!important}
+#page-chat.chat-room-open .gh-room-search{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  width:100%!important;max-width:520px!important;height:32px!important;
+  margin-top:8px!important;padding:0 11px!important;
+  border:1px solid rgba(233,223,207,.13)!important;border-radius:10px!important;
+  background:#191b22!important;color:#a99f94!important;
+}
+#page-chat.chat-room-open .gh-room-search>i{font-size:11px!important;flex:0 0 auto!important}
+#page-chat.chat-room-open .gh-room-search input{
+  width:100%!important;min-width:0!important;height:100%!important;
+  padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;color:#eee8dd!important;font-size:12px!important;
+}
+#page-chat.chat-room-open .gh-room-search input::placeholder{color:#858078!important}
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+  display:grid!important;grid-template-columns:40px minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;align-items:center!important;
+  gap:5px 12px!important;min-height:104px!important;padding:10px 14px!important;
+}
+#page-chat.chat-room-open #group-chat-header .chat-room-back{grid-column:1!important;grid-row:1 / span 2!important}
+#page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{grid-column:2!important;grid-row:1!important}
+#page-chat.chat-room-open #group-chat-header .gh-chat-connection{grid-column:3!important;grid-row:1!important}
+#page-chat.chat-room-open #group-chat-header .gh-room-search{grid-column:2 / 4!important;grid-row:2!important;max-width:none!important;margin-top:0!important;height:30px!important}
+#page-chat.chat-room-open #dm-messages,
+#page-chat.chat-room-open #chat-messages{background:#191b22!important}
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+   grid-template-columns:36px minmax(0,1fr)!important;
+   grid-template-rows:32px 18px 30px!important;
+   gap:3px 9px!important;min-height:112px!important;padding:9px 11px!important;
+ }
+ #page-chat.chat-room-open #group-chat-header .chat-room-back{
+   grid-column:1!important;grid-row:1 / span 2!important;
+   width:34px!important;height:34px!important;min-width:34px!important;flex-basis:34px!important;
+ }
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{
+   grid-column:2!important;grid-row:1!important;align-self:center!important;
+ }
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{font-size:13px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-chat-connection{
+   grid-column:2!important;grid-row:2!important;justify-self:start!important;
+   max-width:none!important;padding:1px 0!important;border:0!important;background:transparent!important;
+ }
+ #page-chat.chat-room-open #group-chat-header .gh-room-search{
+   grid-column:1 / 3!important;grid-row:3!important;width:100%!important;height:30px!important;
+ }
+ #page-chat.chat-room-open .gh-dm-header{min-height:108px!important;padding:9px 11px!important;gap:9px!important}
+}
+@media(max-width:380px){
+ #page-chat.chat-room-open .gh-dm-header{gap:8px!important}
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{grid-template-columns:32px minmax(0,1fr)!important;column-gap:8px!important}
+ #page-chat.chat-room-open #group-chat-header .chat-room-back{width:31px!important;height:31px!important;min-width:31px!important;flex-basis:31px!important}
+}
+
+    
+/* CHAT SYSTEM UNIFICATION — inbox, rooms, pinned, composer, and dialogs */
+#page-chat{color:#eee8dd!important}
+#page-chat>.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+#page-chat #chat-sidebar,
+#page-chat #chat-room-panel,
+#page-chat #direct-chat-card,
+#page-chat #group-chat-card,
+#page-chat #chat-empty-state{
+  min-width:0!important;background:#20222a!important;
+  border:1px solid rgba(233,223,207,.13)!important;border-radius:16px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.12)!important;
+}
+#page-chat #chat-sidebar{overflow:hidden!important}
+#page-chat #chat-sidebar>div:first-child{
+  min-height:76px!important;padding:16px!important;
+  background:#252731!important;border-bottom:1px solid rgba(233,223,207,.12)!important;
+}
+#page-chat #chat-sidebar>div:first-child h2{color:#eee8dd!important;font-size:16px!important;letter-spacing:.04em!important}
+#page-chat #chat-sidebar>div:first-child p{color:#a9a197!important}
+#page-chat #chat-sidebar>div:first-child button{
+  color:#d9a0a2!important;border:1px solid rgba(196,119,125,.22)!important;
+  background:#30252b!important;border-radius:10px!important;
+}
+#page-chat #chat-sidebar>div:nth-child(2),
+#page-chat #chat-sidebar>div:nth-child(3){border-color:rgba(233,223,207,.1)!important}
+#page-chat #chat-sidebar .relative input,
+#page-chat #chat-sidebar input[type=search]{
+  min-height:40px!important;background:#191b22!important;color:#eee8dd!important;
+  border:1px solid rgba(233,223,207,.14)!important;border-radius:11px!important;
+}
+#page-chat #chat-sidebar input::placeholder{color:#817d78!important}
+#page-chat #chat-sidebar .text-gray-500{color:#a39b91!important}
+#page-chat #chat-sidebar .chat-list-row{
+  min-height:68px!important;padding:11px!important;border-radius:12px!important;
+  background:#292b34!important;border:1px solid rgba(233,223,207,.1)!important;
+  transition:background .15s ease,border-color .15s ease!important;
+}
+#page-chat #chat-sidebar .chat-list-row:hover,
+#page-chat #chat-sidebar #dm-conversations-list button:hover{
+  background:#30313b!important;border-color:rgba(196,119,125,.32)!important;
+}
+#page-chat #chat-sidebar .chat-list-row b{color:#eee8dd!important}
+#page-chat #chat-sidebar .chat-list-row small{color:#aaa197!important}
+#page-chat #chat-sidebar .chat-list-row>span:first-child{
+  background:#34303a!important;border:1px solid rgba(196,119,125,.24)!important;
+}
+#page-chat #dm-conversations-list{display:flex!important;flex-direction:column!important;gap:5px!important}
+#page-chat #dm-conversations-list button{
+  width:100%!important;min-height:62px!important;padding:10px!important;
+  border-radius:12px!important;background:#262831!important;
+  border:1px solid rgba(233,223,207,.08)!important;color:#eee8dd!important;
+}
+#page-chat #chat-sidebar>div:last-child{background:#20222a!important}
+#page-chat #chat-sidebar>div:last-child>button{color:#d9a0a2!important}
+#page-chat.chat-room-open>.grid{grid-template-columns:minmax(235px,.72fr) minmax(0,1.55fr)!important}
+#page-chat.chat-room-open #chat-sidebar{position:sticky!important;top:84px!important}
+#page-chat #chat-room-panel{background:transparent!important;border:0!important;box-shadow:none!important}
+#page-chat #direct-chat-card,#page-chat #group-chat-card{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#page-chat #direct-chat-card.hidden,#page-chat #group-chat-card.hidden{display:none!important}
+#page-chat #direct-chat-card>div:first-child,
+#page-chat #group-chat-header{
+  background:#252731!important;border:0!important;
+  border-bottom:1px solid rgba(233,223,207,.12)!important;
+}
+#page-chat .gh-dm-header{min-height:100px!important;padding:12px 15px!important}
+#page-chat .gh-dm-header h3,#page-chat #group-chat-header h2{color:#eee8dd!important}
+#page-chat .chat-room-back{
+  width:38px!important;height:38px!important;min-width:38px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:11px!important;background:#33313a!important;
+  border:1px solid rgba(233,223,207,.12)!important;color:#eee8dd!important;
+}
+#page-chat .gh-online-status{color:#b9c9b4!important}
+#page-chat .gh-chat-connection{
+  border:1px solid rgba(233,223,207,.1)!important;background:#30313a!important;
+  color:#c7c0b6!important;border-radius:999px!important;
+}
+#page-chat .gh-room-search{
+  background:#191b22!important;border-color:rgba(233,223,207,.13)!important;
+  border-radius:10px!important;
+}
+#page-chat #dm-messages,#page-chat #chat-messages{
+  height:clamp(360px,62vh,680px)!important;min-height:360px!important;
+  max-height:680px!important;background:#1b1d24!important;
+  padding:16px!important;overscroll-behavior:contain!important;
+}
+#page-chat #dm-reply-preview,#page-chat #group-reply-preview{
+  background:#30272d!important;border-color:rgba(196,119,125,.18)!important;
+  color:#e8d5d2!important;padding:9px 14px!important;
+}
+#page-chat #dm-reply-preview button,#page-chat #group-reply-preview button{color:#d9a0a2!important}
+#page-chat .chat-composer{
+  position:relative!important;display:flex!important;align-items:center!important;
+  gap:8px!important;padding:11px 12px!important;
+  background:#252731!important;border-top:1px solid rgba(233,223,207,.12)!important;
+  backdrop-filter:none!important;
+}
+#page-chat .chat-composer>button{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border-radius:12px!important;background:#33313a!important;
+  border:1px solid rgba(233,223,207,.12)!important;color:#e7dfd4!important;
+}
+#page-chat .chat-composer>button[onclick="openGhoustAI()"]{
+  background:#30282e!important;border-color:rgba(196,119,125,.24)!important;
+}
+#page-chat .chat-composer>button[type="submit"]{
+  background:#874852!important;border-color:#874852!important;color:#fff!important;
+}
+#page-chat .chat-compose-field,
+#page-chat #dm-form>div{
+  min-height:42px!important;background:#191b22!important;
+  border:1px solid rgba(233,223,207,.15)!important;border-radius:12px!important;
+}
+#page-chat .chat-compose-field:focus-within,
+#page-chat #dm-form>div:focus-within{border-color:rgba(196,119,125,.55)!important}
+#page-chat #chat-input,#page-chat #dm-input{
+  color:#eee8dd!important;font-size:16px!important;
+}
+#page-chat #chat-input::placeholder,#page-chat #dm-input::placeholder{color:#89837d!important}
+#page-chat #group-mention-suggestions{
+  background:#252731!important;border-color:rgba(233,223,207,.14)!important;
+}
+#page-chat #chat-tools-modal>div,
+#page-chat #ghoust-ai-modal>div,
+#page-chat #ritual-group-info-modal>div{
+  background:#22242c!important;border:1px solid rgba(233,223,207,.15)!important;
+  border-radius:16px!important;
+}
+#page-chat #chat-tools-modal h3,
+#page-chat #ghoust-ai-modal h3{color:#eee8dd!important}
+#page-chat #ghoust-ai-modal p{color:#d9a0a2!important}
+#page-chat #ghoust-ai-history{background:#191b22!important;border-color:rgba(233,223,207,.12)!important}
+#page-chat .text-blue-300,#page-chat .text-blue-200{color:#c9a3a6!important}
+#page-chat .border-blue-900,#page-chat .border-blue-800{border-color:rgba(196,119,125,.2)!important}
+#page-chat .bg-blue-950,#page-chat .bg-blue-900{background:#30282e!important}
+#page-chat .bg-red-700{background:#874852!important}
+#page-chat .text-red-400{color:#d9a0a2!important}
+#page-chat .border-red-900,#page-chat .border-red-800{border-color:rgba(196,119,125,.2)!important}
+#page-chat #chat-empty-state{min-height:60vh!important;background:#20222a!important}
+#page-chat #chat-empty-state>div{background:#30282e!important;border-color:rgba(196,119,125,.2)!important}
+#page-chat #chat-empty-state h3{color:#eee8dd!important}
+#page-chat #chat-empty-state p{color:#aaa197!important}
+@media(max-width:767px){
+ #page-chat.chat-room-open>.grid{grid-template-columns:minmax(0,1fr)!important}
+ #page-chat.chat-room-open #chat-sidebar{display:none!important}
+ #page-chat #chat-room-panel{width:100%!important}
+ #page-chat #dm-messages,#page-chat #chat-messages{
+   height:calc(100dvh - 255px)!important;min-height:300px!important;max-height:none!important;
+   padding:12px!important;
+ }
+ #page-chat .chat-composer{gap:6px!important;padding:9px!important;padding-bottom:max(9px,env(safe-area-inset-bottom))!important}
+ #page-chat .chat-composer>button{width:36px!important;height:36px!important;min-width:36px!important;border-radius:11px!important}
+ #page-chat .chat-compose-field,#page-chat #dm-form>div{min-height:38px!important}
+ #page-chat .gh-dm-header{min-height:104px!important;padding:10px!important;gap:9px!important}
+}
+@media(max-width:380px){
+ #page-chat .chat-composer{gap:5px!important;padding:7px!important}
+ #page-chat .chat-composer>button{width:34px!important;height:34px!important;min-width:34px!important}
+}
+
+/* CHAT ROOM OVERLAP FIX — one predictable layout for desktop and mobile */
+/* Room frame and header stacking */
+#page-chat.chat-room-open>.grid{display:grid!important;grid-template-columns:minmax(230px,.68fr) minmax(0,1.55fr)!important;gap:12px!important;align-items:start!important}
+#page-chat.chat-room-open #chat-room-panel{min-width:0!important;width:100%!important}
+#page-chat.chat-room-open #direct-chat-card,
+#page-chat.chat-room-open #group-chat-card{width:100%!important;min-width:0!important;overflow:hidden!important}
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:40px minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto!important;
+ gap:7px 11px!important;align-items:center!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ padding:13px 15px!important;overflow:hidden!important;
+}
+#page-chat.chat-room-open #group-chat-header>.chat-room-back{
+ grid-column:1!important;grid-row:1 / 4!important;
+ align-self:center!important;justify-self:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-group-chat-heading{
+ grid-column:2!important;grid-row:1!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ width:100%!important;min-width:0!important;margin:0!important;
+}
+#page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{
+ min-width:0!important;max-width:100%!important;margin:0!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+ font-size:15px!important;line-height:1.3!important;
+}
+#page-chat.chat-room-open #group-chat-header .gh-online-status{
+ flex:0 0 auto!important;white-space:nowrap!important;margin:0!important;
+ min-height:26px!important;padding:4px 9px!important;font-size:10px!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-chat-connection{
+ grid-column:2!important;grid-row:2!important;justify-self:start!important;
+ display:inline-flex!important;align-items:center!important;
+ max-width:100%!important;min-width:0!important;margin:0!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-room-search{
+ grid-column:2!important;grid-row:3!important;
+ width:100%!important;max-width:none!important;height:36px!important;
+ min-width:0!important;margin:0!important;box-sizing:border-box!important;
+}
+#page-chat.chat-room-open .gh-dm-header{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:38px minmax(0,1fr)!important;
+ grid-template-rows:auto!important;align-items:center!important;
+ gap:10px!important;width:100%!important;height:auto!important;
+ min-height:0!important;padding:13px 15px!important;overflow:hidden!important;
+}
+#page-chat.chat-room-open .gh-dm-header>.chat-room-back{
+ grid-column:1!important;grid-row:1!important;align-self:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div{
+ grid-column:2!important;grid-row:1!important;width:100%!important;
+ min-width:0!important;display:flex!important;flex-direction:column!important;gap:5px!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div>div:first-child{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;min-width:0!important;
+}
+#page-chat.chat-room-open #dm-title{
+ min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#page-chat.chat-room-open #dm-status{flex:0 0 auto!important;white-space:nowrap!important}
+#page-chat.chat-room-open #dm-subtitle{
+ display:block!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+}
+#page-chat.chat-room-open .gh-room-search{box-sizing:border-box!important;width:100%!important;max-width:none!important;height:36px!important;margin:2px 0 0!important;min-width:0!important}
+#page-chat.chat-room-open #dm-messages,
+#page-chat.chat-room-open #chat-messages{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ height:clamp(340px,60vh,650px)!important;min-height:340px!important;max-height:650px!important;
+ overflow-x:hidden!important;overflow-y:auto!important;padding:14px!important;
+}
+#page-chat.chat-room-open #dm-messages *,
+#page-chat.chat-room-open #chat-messages *{min-width:0}
+#page-chat.chat-room-open .gh-chat-row{
+ display:flex!important;align-items:flex-end!important;gap:7px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open .gh-chat-stack{min-width:0!important;max-width:min(78%,560px)!important}
+#page-chat.chat-room-open .gh-chat-bubble{
+ box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#page-chat.chat-room-open .gh-chat-body{white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+#page-chat.chat-room-open .gh-chat-meta{display:flex!important;flex-wrap:wrap!important;justify-content:flex-end!important;gap:4px!important}
+#page-chat.chat-room-open .chat-composer{
+ position:relative!important;bottom:auto!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ width:100%!important;min-width:0!important;gap:8px!important;
+}
+#page-chat.chat-room-open .chat-composer>button{flex:0 0 40px!important}
+#page-chat.chat-room-open .chat-composer>div:not(#group-mention-suggestions){flex:1 1 0!important;min-width:0!important}
+#page-chat.chat-room-open #chat-input,
+#page-chat.chat-room-open #dm-input{width:100%!important;min-width:0!important}
+#page-chat.chat-room-open #group-mention-suggestions{max-width:calc(100% - 24px)!important;left:12px!important;right:12px!important}
+@media(max-width:900px){
+ #page-chat.chat-room-open>.grid{grid-template-columns:minmax(0,1fr)!important}
+ #page-chat.chat-room-open #chat-sidebar{display:none!important}
+ #page-chat.chat-room-open #chat-room-panel{grid-column:1!important}
+}
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{grid-template-columns:36px minmax(0,1fr)!important;gap:6px 9px!important;padding:10px!important}
+ #page-chat.chat-room-open #group-chat-header>.chat-room-back{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-group-chat-heading h2{font-size:13px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-online-status{font-size:9px!important;padding:3px 7px!important;min-height:24px!important}
+ #page-chat.chat-room-open .gh-dm-header{grid-template-columns:34px minmax(0,1fr)!important;gap:8px!important;padding:10px!important}
+ #page-chat.chat-room-open .gh-dm-header>.chat-room-back{width:34px!important;height:34px!important;min-width:34px!important}
+ #page-chat.chat-room-open #dm-messages,
+ #page-chat.chat-room-open #chat-messages{
+  height:calc(100dvh - 285px)!important;min-height:280px!important;max-height:none!important;padding:11px!important;
+ }
+ #page-chat.chat-room-open .gh-chat-stack{max-width:84%!important}
+ #page-chat.chat-room-open .chat-composer{gap:5px!important;padding:9px!important;padding-bottom:max(9px,env(safe-area-inset-bottom))!important}
+ #page-chat.chat-room-open .chat-composer>button{flex-basis:35px!important;width:35px!important;height:35px!important;min-width:35px!important}
+}
+@media(max-width:380px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{grid-template-columns:32px minmax(0,1fr)!important;gap:5px 7px!important;padding:9px!important}
+ #page-chat.chat-room-open #group-chat-header>.chat-room-back{width:31px!important;height:31px!important;min-width:31px!important;max-width:31px!important}
+ #page-chat.chat-room-open .gh-chat-stack{max-width:82%!important}
+ #page-chat.chat-room-open .chat-composer{gap:4px!important;padding:7px!important}
+ #page-chat.chat-room-open .chat-composer>button{flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important}
+}
+
+/* CHAT SEARCH FINAL LAYOUT FIX — keep search in its own row, never under the back button */
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+  display:grid!important;
+  grid-template-columns:40px minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  align-items:center!important;
+  column-gap:11px!important;
+  row-gap:7px!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:12px 15px!important;
+  overflow:visible!important;
+}
+#page-chat.chat-room-open #group-chat-header>.chat-room-back{
+  grid-column:1!important;grid-row:1 / 4!important;
+  align-self:center!important;justify-self:center!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-group-chat-heading{
+  grid-column:2!important;grid-row:1!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:8px!important;
+  width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-chat-connection{
+  grid-column:2!important;grid-row:2!important;
+  justify-self:start!important;max-width:100%!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-room-search{
+  grid-column:2!important;grid-row:3!important;
+  display:flex!important;position:relative!important;
+  width:100%!important;max-width:none!important;
+  min-width:0!important;height:36px!important;
+  margin:0!important;justify-self:stretch!important;
+}
+#page-chat.chat-room-open .gh-dm-header{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  gap:10px!important;width:100%!important;
+  height:auto!important;min-height:0!important;
+  padding:12px 15px!important;overflow:visible!important;
+}
+#page-chat.chat-room-open .gh-dm-header>.chat-room-back{grid-column:1!important;grid-row:1!important}
+#page-chat.chat-room-open .gh-dm-header>div{
+  grid-column:2!important;grid-row:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;
+  gap:5px!important;width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div>.gh-room-search{
+  grid-column:1!important;grid-row:3!important;
+  display:flex!important;position:relative!important;
+  width:100%!important;max-width:none!important;
+  min-width:0!important;height:36px!important;margin:0!important;
+}
+#page-chat.chat-room-open .gh-room-search{
+  box-sizing:border-box!important;flex-wrap:nowrap!important;
+  overflow:hidden!important;padding:0 11px!important;
+}
+#page-chat.chat-room-open .gh-room-search>input{
+  display:block!important;flex:1 1 0!important;
+  width:1%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;margin:0!important;padding:0!important;
+  line-height:normal!important;
+}
+@media(max-width:767px){
+  #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+    grid-template-columns:35px minmax(0,1fr)!important;
+    column-gap:8px!important;row-gap:6px!important;padding:10px!important;
+  }
+  #page-chat.chat-room-open #group-chat-header>.gh-room-search{
+    grid-column:2!important;grid-row:3!important;
+  }
+  #page-chat.chat-room-open .gh-dm-header{
+    grid-template-columns:34px minmax(0,1fr)!important;
+    gap:8px!important;padding:10px!important;
+  }
+}
+@media(max-width:380px){
+  #page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+    grid-template-columns:32px minmax(0,1fr)!important;
+    column-gap:7px!important;padding:9px!important;
+  }
+  #page-chat.chat-room-open #group-chat-header>.gh-room-search{
+    grid-column:2!important;grid-row:3!important;
+  }
+}
+
+
+/* CHAT SEARCH HEADER REBUILD — search belongs to the room's top bar */
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header,
+#page-chat.chat-room-open .gh-dm-header{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:40px minmax(0,1fr) minmax(190px,280px)!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ gap:5px 12px!important;width:100%!important;height:auto!important;
+ min-height:0!important;padding:12px 15px!important;overflow:visible!important;
+}
+#page-chat.chat-room-open #group-chat-header>.chat-room-back,
+#page-chat.chat-room-open .gh-dm-header>.chat-room-back{
+ grid-column:1!important;grid-row:1 / 3!important;align-self:center!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-group-chat-heading{
+ grid-column:2!important;grid-row:1!important;min-width:0!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-chat-connection{
+ grid-column:2!important;grid-row:2!important;justify-self:start!important;
+ margin:0!important;max-width:100%!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-room-search,
+#page-chat.chat-room-open .gh-dm-header>.gh-room-search{
+ grid-column:3!important;grid-row:1 / 3!important;align-self:center!important;
+ display:flex!important;width:100%!important;max-width:none!important;
+ min-width:0!important;height:38px!important;margin:0!important;
+ box-sizing:border-box!important;position:relative!important;overflow:hidden!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div{
+ grid-column:2!important;grid-row:1 / 3!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;gap:4px!important;
+ width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div>div:first-child{min-width:0!important}
+#page-chat.chat-room-open .gh-room-search input{
+ display:block!important;flex:1 1 0!important;width:1%!important;
+ min-width:0!important;max-width:none!important;height:100%!important;
+ margin:0!important;padding:0!important;line-height:normal!important;
+}
+#page-chat.chat-room-open .gh-room-search{padding:0 11px!important;gap:8px!important}
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header,
+ #page-chat.chat-room-open .gh-dm-header{
+  grid-template-columns:35px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;gap:7px 9px!important;padding:10px!important;
+ }
+ #page-chat.chat-room-open #group-chat-header>.chat-room-back,
+ #page-chat.chat-room-open .gh-dm-header>.chat-room-back{
+  grid-column:1!important;grid-row:1!important;
+ }
+ #page-chat.chat-room-open #group-chat-header>.gh-group-chat-heading,
+ #page-chat.chat-room-open .gh-dm-header>div{
+  grid-column:2!important;grid-row:1!important;
+ }
+ #page-chat.chat-room-open #group-chat-header>.gh-chat-connection{
+  display:none!important;
+ }
+ #page-chat.chat-room-open #group-chat-header>.gh-room-search,
+ #page-chat.chat-room-open .gh-dm-header>.gh-room-search{
+  grid-column:1 / 3!important;grid-row:2!important;
+  width:100%!important;height:36px!important;
+ }
+}
+@media(max-width:380px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header,
+ #page-chat.chat-room-open .gh-dm-header{grid-template-columns:32px minmax(0,1fr)!important;gap:6px 8px!important}
+}
+
+
+/* Search icon opens a compact floating search panel; no permanent search row. */
+#page-chat.chat-room-open #group-chat-header,
+#page-chat.chat-room-open .gh-dm-header{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-height:68px!important;height:auto!important;padding:10px 14px!important;overflow:visible!important}
+#page-chat.chat-room-open #group-chat-header .gh-group-chat-heading{flex:1 1 auto!important;min-width:0!important}
+#page-chat.chat-room-open #group-chat-header .gh-chat-connection{margin-left:auto!important;max-width:110px!important}
+#page-chat.chat-room-open .gh-dm-header>div{flex:1 1 auto!important;min-width:0!important}
+#page-chat.chat-room-open .gh-room-search.hidden{display:none!important}
+#page-chat.chat-room-open .gh-room-search:not(.hidden){position:absolute!important;display:flex!important;left:12px!important;right:12px!important;top:calc(100% + 6px)!important;width:auto!important;max-width:none!important;height:42px!important;margin:0!important;padding:0 10px!important;z-index:120!important;border:1px solid rgba(233,223,207,.18)!important;border-radius:12px!important;background:#252731!important;box-shadow:0 10px 28px rgba(0,0,0,.38)!important}
+#page-chat.chat-room-open .gh-room-search input{flex:1 1 auto!important;width:100%!important;height:100%!important;min-width:0!important;font-size:16px!important}
+#page-chat.chat-room-open .gh-search-toggle,#page-chat.chat-room-open .gh-search-close{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;border:1px solid rgba(233,223,207,.14)!important;border-radius:10px!important;background:#30313a!important;color:#eee8dd!important}
+#page-chat.chat-room-open .gh-search-toggle{margin-left:4px!important}
+#page-chat.chat-room-open .gh-search-toggle:active,#page-chat.chat-room-open .gh-search-close:active{background:#82434d!important}
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header,
+ #page-chat.chat-room-open .gh-dm-header{min-height:62px!important;padding:9px 11px!important;gap:8px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-chat-connection{display:none!important}
+ #page-chat.chat-room-open .gh-search-toggle{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
+
+
+/* FINAL FIX: hidden search panels must stay hidden until the search icon is tapped. */
+#page-chat #group-chat-search-panel.hidden,
+#page-chat #dm-search-panel.hidden,
+#page-chat.chat-room-open #group-chat-search-panel.hidden,
+#page-chat.chat-room-open #dm-search-panel.hidden {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#page-chat #group-chat-search-panel:not(.hidden),
+#page-chat #dm-search-panel:not(.hidden) {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+
+/* CLEAN CHAT ROOM HEADER — single layout, no legacy search rows */
+#page-chat.chat-room-open #group-chat-header.gh-group-chat-header{
+ position:relative!important;box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:40px minmax(0,1fr) 38px!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ gap:5px 10px!important;width:100%!important;min-height:0!important;
+ height:auto!important;padding:12px 14px!important;overflow:visible!important;
+}
+#page-chat.chat-room-open #group-chat-header>.chat-room-back{
+ grid-column:1!important;grid-row:1 / 3!important;align-self:center!important;
+ width:38px!important;height:38px!important;min-width:38px!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-group-chat-heading{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-chat-connection{
+ grid-column:2!important;grid-row:2!important;justify-self:start!important;
+ margin:0!important;max-width:100%!important;
+}
+#page-chat.chat-room-open #group-chat-header>.gh-search-toggle{
+ grid-column:3!important;grid-row:1 / 3!important;justify-self:end!important;
+ margin:0!important;width:36px!important;height:36px!important;
+}
+#page-chat.chat-room-open .gh-dm-header{
+ position:relative!important;box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:38px minmax(0,1fr) 38px!important;
+ grid-template-rows:auto!important;align-items:center!important;
+ gap:9px!important;width:100%!important;min-height:0!important;
+ height:auto!important;padding:12px 14px!important;overflow:visible!important;
+}
+#page-chat.chat-room-open .gh-dm-header>.chat-room-back{
+ grid-column:1!important;grid-row:1!important;width:38px!important;
+ height:38px!important;min-width:38px!important;
+}
+#page-chat.chat-room-open .gh-dm-header>div:not(.gh-room-search){
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;gap:4px!important;width:100%!important;min-width:0!important;
+}
+#page-chat.chat-room-open .gh-dm-header>.gh-search-toggle{
+ grid-column:3!important;grid-row:1!important;justify-self:end!important;
+ margin:0!important;width:36px!important;height:36px!important;
+}
+#page-chat.chat-room-open #group-chat-search-panel,
+#page-chat.chat-room-open #dm-search-panel{
+ position:absolute!important;top:calc(100% + 7px)!important;
+ left:12px!important;right:12px!important;z-index:150!important;
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;
+ gap:9px!important;width:auto!important;max-width:none!important;height:44px!important;
+ margin:0!important;padding:0 10px!important;border-radius:11px!important;
+ background:#252731!important;border:1px solid rgba(233,223,207,.2)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.35)!important;
+}
+#page-chat.chat-room-open #group-chat-search-panel.hidden,
+#page-chat.chat-room-open #dm-search-panel.hidden{
+ display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+#page-chat.chat-room-open #group-chat-search-panel input,
+#page-chat.chat-room-open #dm-search-panel input{
+ display:block!important;flex:1 1 auto!important;width:100%!important;
+ min-width:0!important;height:100%!important;margin:0!important;padding:0!important;
+ border:0!important;outline:0!important;box-shadow:none!important;
+ background:transparent!important;color:#eee8dd!important;font-size:16px!important;
+}
+#page-chat.chat-room-open .gh-search-toggle,
+#page-chat.chat-room-open .gh-search-close{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 36px!important;width:36px!important;height:36px!important;
+ border:1px solid rgba(233,223,207,.14)!important;border-radius:10px!important;
+ background:#30313a!important;color:#eee8dd!important;
+}
+@media(max-width:767px){
+ #page-chat.chat-room-open #group-chat-header.gh-group-chat-header,
+ #page-chat.chat-room-open .gh-dm-header{padding:10px!important;gap:7px!important}
+ #page-chat.chat-room-open #group-chat-header>.chat-room-back,
+ #page-chat.chat-room-open .gh-dm-header>.chat-room-back{width:34px!important;height:34px!important;min-width:34px!important}
+ #page-chat.chat-room-open #group-chat-header>.gh-search-toggle,
+ #page-chat.chat-room-open .gh-dm-header>.gh-search-toggle{width:34px!important;height:34px!important}
+ #page-chat.chat-room-open #group-chat-header .gh-chat-connection{font-size:9px!important}
+}
+
+        /* Ghoustory top navigation: taller identity bar, pinned to the top edge. */
+        #main-app > nav.sticky { top:0 !important; padding-top:1rem !important; padding-bottom:1rem !important; }
+        #main-app > nav.sticky > .container { min-height:3.25rem; }
+        #header-brand-logo { height:3rem !important; max-height:3rem !important; }
+        #header-page-title { font-size:1.05rem !important; line-height:1.2 !important; }
+        #header-page-subtitle { font-size:.62rem !important; line-height:1.35 !important; }
+        #header-back-button { width:2.65rem !important; height:2.65rem !important; }
+        #main-app > nav #header-online-button, #main-app > nav #header-notification-button,
+        #main-app > nav button[aria-label="Tulis naskah"] { width:2.65rem !important; height:2.65rem !important; }
+        @media(max-width:640px){
+          #main-app > nav.sticky { padding-top:.8rem !important; padding-bottom:.8rem !important; }
+          #main-app > nav.sticky > .container { min-height:3rem; }
+          #header-brand-logo { height:2.55rem !important; max-height:2.55rem !important; }
+          #header-page-title { font-size:.98rem !important; line-height:1.15 !important; }
+          #header-page-subtitle { font-size:.56rem !important; line-height:1.25 !important; letter-spacing:.1em !important; }
+          #header-back-button { width:2.45rem !important; height:2.45rem !important; flex-basis:2.45rem !important; }
+          #main-app > nav #header-online-button, #main-app > nav #header-notification-button,
+          #main-app > nav button[aria-label="Tulis naskah"] { width:2.35rem !important; height:2.35rem !important; flex-basis:2.35rem !important; }
+        }
+
+/* Tata letak Arena Gaib: ruang konsisten, tidak ada panel/teks yang saling menimpa. */
+#arena-play-panel{min-width:0;box-sizing:border-box;}
+#arena-play-panel,#arena-play-panel *{box-sizing:border-box;}
+#arena-play-panel>*{min-width:0;max-width:100%;}
+#arena-play-panel :is(.rounded-xl.border,.rounded-2xl.border,.rounded-3xl.border){min-width:0;}
+#arena-play-panel :is(p,small,b,strong,label,span){overflow-wrap:anywhere;}
+#arena-play-panel .malam-arena-board{width:100%;padding:12px!important;overflow:hidden;}
+#arena-play-panel .malam-arena-board>.relative{width:100%;max-width:390px;aspect-ratio:1/1;margin-inline:auto;}
+#arena-play-panel .malam-arena-board>.relative>div[style*="left:"]{max-width:76px;}
+#arena-play-panel .malam-arena-board>.relative>div[style*="left:"] b{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#arena-play-panel .malam-arena-board>.relative>div[style*="left:"]>span{line-height:1.15;}
+#arena-play-panel .malam-arena-board>.flex.justify-center{flex-wrap:wrap;row-gap:6px;padding-top:8px;}
+#arena-play-panel #malam-trial-countdown{padding:9px 12px;border:1px solid rgba(251,191,36,.22);border-radius:14px;background:rgba(5,8,18,.58);line-height:1.35;}
+#arena-play-panel #malam-trial-modal,#arena-play-panel #malam-modal{overscroll-behavior:contain;}
+#arena-play-panel .malam-trial-modal-card,#arena-play-panel #malam-modal>div{width:min(100%,440px);max-height:min(82dvh,760px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:16px;min-height:0;}\n#arena-play-panel #malam-modal.chat-keyboard-open,#arena-play-panel #malam-trial-modal.chat-keyboard-open{align-items:flex-start!important;overflow:hidden!important;}\n#arena-play-panel #malam-modal.chat-keyboard-open>div,#arena-play-panel #malam-trial-modal.chat-keyboard-open .malam-trial-modal-card{max-height:calc(100% - 16px)!important;min-height:0!important;overflow-y:auto!important;}\n#arena-play-panel #malam-chat-history,#arena-play-panel #malam-trial-chat-history{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+#arena-play-panel #malam-trial-modal-content,#arena-play-panel #malam-modal-content{min-width:0;overflow-wrap:anywhere;}
+#arena-play-panel #malam-trial-chat-list,#arena-play-panel #malam-chat-list{max-height:min(42dvh,340px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;}
+#arena-play-panel :is(#malam-trial-chat-input,#malam-chat-input,#malam-team-chat-input){min-width:0;width:100%;max-width:100%;font-size:16px;}
+#arena-play-panel .grid{min-width:0;}
+#arena-play-panel .grid>*{min-width:0;}
+#arena-play-panel button{max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+#arena-play-panel img{max-width:100%;}
+@media(max-width:420px){
+ #arena-play-panel .malam-arena-board{padding:8px!important;border-radius:22px;}
+ #arena-play-panel .malam-arena-board>.relative{max-width:100%;}
+ #arena-play-panel .malam-arena-board>.relative>div[style*="left:"] .w-12.h-12{width:40px;height:40px;}
+ #arena-play-panel .malam-trial-modal-card,#arena-play-panel #malam-modal>div{padding:12px;max-height:84dvh;}
+}
+/* Perbaikan bentuk arena bersama untuk Main dengan Crew dan Uji Coba AI. */
+#arena-play-panel .malam-arena-board>.relative{
+  width:min(100%,480px)!important;
+  height:auto!important;
+  aspect-ratio:1 / 1!important;
+  flex:0 0 auto!important;
+}
+#arena-play-panel .malam-arena-board .absolute.flex>div.rounded-full{
+  width:var(--malam-avatar-size,48px);
+  aspect-ratio:1 / 1!important;
+  height:auto!important;
+  min-width:0!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+  border-radius:50%!important;
+}
+#arena-play-panel .malam-player-chat-bubble{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);z-index:30;width:max-content;max-width:124px;padding:5px 7px;border:1px solid rgba(96,165,250,.55);border-radius:9px;background:rgba(8,15,29,.97);box-shadow:0 4px 14px rgba(0,0,0,.5);color:#eff6ff;font-size:8px;line-height:1.25;text-align:center;overflow-wrap:anywhere;pointer-events:none;}
+#arena-play-panel .malam-arena-board button,#arena-play-panel .malam-arena-board [role="button"]{pointer-events:auto;touch-action:manipulation;}
+#arena-play-panel .malam-arena-board .absolute.flex{isolation:isolate;}
+#arena-play-panel .malam-arena-board .absolute.flex>div.rounded-full>img:first-child{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:1 / 1!important;
+  object-fit:cover!important;
+  border-radius:50%!important;
+}
+/* Reset khusus arena: aturan responsif umum halaman tidak boleh mengubah susunan kursi pemain. */
+#arena-play-panel .malam-arena-board>.relative{width:100%;max-width:460px;aspect-ratio:1/1;margin-inline:auto;isolation:isolate;}
+#arena-play-panel .malam-arena-board .absolute.flex{display:flex!important;flex-flow:column nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;min-width:0!important;}
+#arena-play-panel .malam-arena-board .absolute.flex>*{flex:0 0 auto;min-width:0;}
+#arena-play-panel .malam-arena-board .absolute.flex b{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;}
+#arena-play-panel .malam-arena-board .absolute.flex>span{max-width:100%;white-space:nowrap;line-height:1.1;}
+#arena-play-panel .malam-arena-board .absolute:not(.flex){pointer-events:none;}
+#arena-play-panel .malam-arena-board{overflow:visible!important;width:100%;max-width:500px;margin-inline:auto;padding:14px!important;}\n#arena-play-panel .malam-arena-board>.relative{max-width:460px!important;}\n#arena-play-panel .malam-player-chat-bubble{max-width:88px;padding:4px 5px;font-size:7px;line-height:1.15;white-space:normal;}\n#arena-play-panel .malam-player-chat-bubble.malam-bubble-above{bottom:calc(100% + 3px);top:auto;}\n#arena-play-panel .malam-player-chat-bubble.malam-bubble-below{top:calc(100% + 3px);bottom:auto;}\n#arena-play-panel .malam-chat-composer{position:sticky;bottom:0;z-index:5;padding:10px 0 max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(16,17,22,.88),#101116 25%);}\n#arena-play-panel #malam-modal:has(.malam-chat-composer){align-items:flex-end!important;padding:0!important;}\n#arena-play-panel #malam-modal:has(.malam-chat-composer)>div{width:100%;max-width:560px;max-height:calc(100dvh - env(safe-area-inset-top));margin:0 auto;padding:14px 16px max(8px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;overflow-y:auto;overscroll-behavior:contain;}
+@media(max-width:420px){
+ #arena-play-panel .malam-arena-board{padding:8px!important;}
+}
+
+
+/* FIX TERBATAS: tombol Peran, List Pemain, dan Chat harus berada di atas lapisan arena. */
+#arena-play-panel .malam-utility-actions{
+ position:relative!important;z-index:20!important;isolation:isolate!important;
+ display:flex!important;width:100%!important;min-height:44px!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+}
+#arena-play-panel .malam-utility-actions button{
+ position:relative!important;z-index:21!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;min-width:40px!important;
+ min-height:40px!important;pointer-events:auto!important;touch-action:manipulation!important;
+ cursor:pointer!important;
+}
+/* Popup multiplayer dipindah ke body agar tidak terpotong overflow arena. */
+body > #malam-modal.malam-modal-portal{position:fixed!important;inset:0!important;z-index:2147483000!important;overflow-y:auto!important;overscroll-behavior:contain!important;}
+body > #malam-modal.malam-modal-portal>div{position:relative!important;z-index:1!important;margin:auto!important;}
+body > #malam-modal.malam-modal-portal.chat-keyboard-open{align-items:flex-start!important;overflow:hidden!important;}
+body > #malam-modal.malam-modal-portal.chat-keyboard-open>div{max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;}
+/* Semua permainan Arena dibuka sebagai layar penuh tanpa bingkai aplikasi. */
+body:has(#arena-play-panel.arena-game-page){padding-bottom:0!important;overflow:hidden!important;}
+body:has(#arena-play-panel.arena-game-page) #main-app>nav,
+body:has(#arena-play-panel.arena-game-page) #bottom-navigation{display:none!important;}
+#arena-play-panel.arena-game-page{
+ position:fixed!important;inset:0!important;z-index:9990!important;
+ display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-width:none!important;margin:0!important;padding:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#arena-play-panel.arena-game-page iframe{display:block!important;width:100%!important;height:100%!important;min-height:100%!important;border:0!important;border-radius:0!important;}
+#arena-play-panel .malam-audio-controls{
+ position:fixed!important;top:max(10px,env(safe-area-inset-top))!important;
+ right:max(10px,env(safe-area-inset-right))!important;z-index:10020!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+ gap:8px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;
+}
+#arena-play-panel .malam-audio-controls button{white-space:nowrap!important;}
+#arena-play-panel .malam-audio-panel{display:flex;flex-direction:column;gap:7px;padding:9px;border:1px solid rgba(148,163,184,.28);border-radius:16px;background:rgba(3,7,18,.94);backdrop-filter:blur(14px);box-shadow:0 10px 35px rgba(0,0,0,.4);}
+#arena-play-panel .malam-audio-panel[hidden]{display:none!important;}
+#arena-play-panel .malam-audio-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(148,163,184,.35);border-radius:50%;background:rgba(3,7,18,.9);color:#e5e7eb;font-size:17px;box-shadow:0 4px 18px rgba(0,0,0,.35);}
+@media(orientation:landscape) and (max-height:520px){
+ #arena-play-panel.arena-game-page{padding:8px!important;}
+ #arena-play-panel .malam-audio-controls{top:max(5px,env(safe-area-inset-top))!important;right:max(6px,env(safe-area-inset-right))!important;}
+}
+</style>
     
 
 
